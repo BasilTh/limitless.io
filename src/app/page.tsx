@@ -405,6 +405,34 @@ export default function Page() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [mounted]);
 
+  // ── Escape key dismissal for contract modal ───────────────────────────────
+  useEffect(() => {
+    const contractVisible = !showInitScreen && (!save.profile || save.profile.accepted !== true);
+    if (!contractVisible) return;
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setSave((s) => ({
+          ...s,
+          profile: {
+            accepted: false,
+            avatarName: "",
+            avatarSigil: "blade",
+            age: "",
+            occupation: "",
+            focusAreas: [],
+            category: "generic",
+          },
+        }));
+        systemSay("SYSTEM: CONTRACT DECLINED.");
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showInitScreen, save.profile]);
+
   // ── Helpers ───────────────────────────────────────────────────────────────
   function scrollToSection(id: string) {
     const el = document.getElementById(id);
@@ -1011,6 +1039,8 @@ export default function Page() {
                   key={id}
                   onClick={() => !isDisabled && scrollToSection(id)}
                   title={label}
+                  aria-label={label}
+                  disabled={isDisabled}
                   className={["hud-sidebar-btn", activeSection === id ? "active" : "", isDisabled ? "opacity-35" : ""].join(" ")}
                 >
                   <Icon size={18} color={activeSection === id ? PURPLE : "rgba(255,255,255,0.4)"} />
