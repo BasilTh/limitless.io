@@ -29,7 +29,7 @@ Seven phases transform limitless.io from a polished single-file prototype into a
 
 Plans:
 - [x] 01-01: Fix typing cursor — scope and isolate the blinking cursor bug, apply fix so only last message animates
-- [ ] 01-02: Add AI loading states — thinking boolean + SYSTEM PROCESSING line for all four Groq call sites
+- [x] 01-02: Add AI loading states — thinking boolean + SYSTEM PROCESSING line for all four Groq call sites
 - [ ] 01-03: Accessibility fixes — input focus rings, sidebar aria-labels, contract modal escape key
 
 ### Phase 2: Auth & Cloud Database
@@ -127,7 +127,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. AI Experience Fix | 1/3 | In Progress|  |
+| 1. AI Experience Fix | 2/3 | In Progress|  |
 | 2. Auth & Cloud Database | 0/3 | Not started | - |
 | 3. Code Architecture | 0/2 | Not started | - |
 | 4. Visual Avatar System | 0/3 | Not started | - |
