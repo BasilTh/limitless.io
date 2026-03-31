@@ -369,9 +369,23 @@ export default function Page() {
   // ── Mount / load save ──────────────────────────────────────────────────────
   useEffect(() => {
     setMounted(true);
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
+
+    async function loadState() {
+      // Try Supabase first
+      let initial: Partial<SaveState> | null = null;
+      try {
+        initial = await dbLoad();
+      } catch { /* ignore — fall through to localStorage */ }
+
+      // Fall back to localStorage if no Supabase data (first-time user or not logged in)
+      if (!initial) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) initial = JSON.parse(raw) as Partial<SaveState>;
+        } catch { /* ignore */ }
+      }
+
+      if (!initial) {
         const s = baseState();
         setSave(s);
         seedInitChat(s);
@@ -379,8 +393,7 @@ export default function Page() {
         return;
       }
 
-      const parsed = JSON.parse(raw) as Partial<SaveState>;
-      const merged: SaveState = { ...baseState(), ...parsed, v: VERSION };
+      const merged: SaveState = { ...baseState(), ...initial, v: VERSION };
 
       if (merged.lastDayKey !== todayKey) {
         const missed = (merged.dailyQuests ?? []).some((q) => !q.completed);
@@ -411,11 +424,9 @@ export default function Page() {
       setActiveSection(merged.profile ? "quests" : "system");
       seedInitChat(merged);
       if (!merged.profile && !localStorage.getItem(INTRO_KEY)) setShowInitScreen(true);
-    } catch {
-      const s = baseState();
-      setSave(s);
-      seedInitChat(s);
     }
+
+    loadState();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [todayKey]);
 
