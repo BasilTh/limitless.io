@@ -430,9 +430,11 @@ export default function Page() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [todayKey]);
 
-  // ── Persist save ──────────────────────────────────────────────────────────
+  // ── Persist save ─────────────────────────────────────────────────────────────
   useEffect(() => {
     if (!mounted) return;
+    // Write to Supabase (primary) and localStorage (offline backup)
+    dbSave(save).catch(() => {/* silent — localStorage backup below */});
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(save)); } catch {}
   }, [save, mounted]);
 
