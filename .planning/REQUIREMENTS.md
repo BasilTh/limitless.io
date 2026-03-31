@@ -18,7 +18,7 @@
 - [x] **AUTH-02**: User can log in with email and password
 - [x] **AUTH-03**: User session persists across browser refresh
 - [x] **AUTH-04**: User can log out
-- [ ] **AUTH-05**: Unauthenticated users see a login/signup screen before the HUD
+- [x] **AUTH-05**: Unauthenticated users see a login/signup screen before the HUD
 
 ### Cloud State
 
@@ -103,7 +103,7 @@
 | AUTH-02 | Phase 2 | Complete |
 | AUTH-03 | Phase 2 | Complete |
 | AUTH-04 | Phase 2 | Complete |
-| AUTH-05 | Phase 2 | Pending |
+| AUTH-05 | Phase 2 | Complete |
 | CLOUD-01 | Phase 2 | Complete |
 | CLOUD-02 | Phase 2 | Complete |
 | CLOUD-03 | Phase 2 | Complete |
