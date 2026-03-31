@@ -31,7 +31,7 @@
 
 ### Code Architecture
 
-- [ ] **ARCH-01**: page.tsx split into focused component files — no single file exceeds 300 lines
+- [x] **ARCH-01**: page.tsx split into focused component files — no single file exceeds 300 lines
 - [ ] **ARCH-02**: Color tokens (PURPLE, MAGENTA, RED, GOLD) defined as CSS custom properties, not JS constants
 - [ ] **ARCH-03**: All inline style={{ color }} calls replaced with CSS variable references
 - [x] **ARCH-04**: Keyboard focus rings visible on all interactive inputs (outline-none removed from inputs)
@@ -110,7 +110,7 @@
 | CLOUD-04 | Phase 2 | Complete |
 | CLOUD-05 | Phase 2 | Complete |
 | CLOUD-06 | Phase 2 | Complete |
-| ARCH-01 | Phase 3 | Pending |
+| ARCH-01 | Phase 3 | Complete |
 | ARCH-02 | Phase 3 | Pending |
 | ARCH-03 | Phase 3 | Pending |
 | AVATAR-01 | Phase 4 | Pending |

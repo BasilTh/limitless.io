@@ -59,7 +59,7 @@ Plans:
   4. App behavior is identical before and after refactor (no regressions)
 
 Plans:
-- [ ] 03-01: Component extraction — split page.tsx into QuestDashboard, Armory, CharacterScreen, SystemStatus, modal components
+- [x] 03-01: Component extraction — split page.tsx into QuestDashboard, Armory, CharacterScreen, SystemStatus, modal components
 - [ ] 03-02: CSS token consolidation — move PURPLE/MAGENTA/RED/GOLD to CSS vars, replace all inline style={{ color }} references
 
 ### Phase 4: Visual Avatar System
