@@ -561,6 +561,7 @@ export default function Page() {
 
   async function callQuestmaster(quests: Quest[]) {
     if (!quests.length) return;
+    startThinking();
     try {
       const res = await fetch("/api/agent", {
         method: "POST",
@@ -578,9 +579,11 @@ export default function Page() {
       quests.forEach((q, i) => { if (flavored[i]) map[q.id] = flavored[i]; });
       setQuestFlavors(map);
     } catch { /* offline — keep static titles */ }
+    finally { stopThinking(); }
   }
 
   async function callWarden() {
+    startThinking();
     try {
       const res = await fetch("/api/agent", {
         method: "POST",
@@ -596,11 +599,13 @@ export default function Page() {
       const text = await res.text();
       if (text.trim()) setWardenMsg(text.trim());
     } catch { /* offline */ }
+    finally { stopThinking(); }
   }
 
   async function callCatalyst(currentPaths: typeof paths) {
     if (catalystCalledRef.current) return;
     catalystCalledRef.current = true;
+    startThinking();
     try {
       const res = await fetch("/api/agent", {
         method: "POST",
@@ -621,6 +626,7 @@ export default function Page() {
       const text = await res.text();
       if (text.trim()) setCatalystIntro(text.trim());
     } catch { /* offline */ }
+    finally { stopThinking(); }
   }
 
   // ── AI Brain triggers ─────────────────────────────────────────────────────
