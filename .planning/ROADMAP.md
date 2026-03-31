@@ -44,7 +44,7 @@ Plans:
   5. Logging in on a second device shows the same progress as the first device
 
 Plans:
-- [ ] 02-01: Supabase setup — project, schema design, RLS policies, env vars, Next.js client
+- [x] 02-01: Supabase setup — project, schema design, RLS policies, env vars, Next.js client
 - [ ] 02-02: Auth UI — login/signup screens with HUD aesthetic, session provider, auth guards
 - [ ] 02-03: State migration — replace all localStorage read/write with Supabase queries, handle loading states
 
@@ -128,7 +128,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. AI Experience Fix | 3/3 | Complete   | 2026-03-31 |
-| 2. Auth & Cloud Database | 0/3 | Not started | - |
+| 2. Auth & Cloud Database | 1/3 | In Progress|  |
 | 3. Code Architecture | 0/2 | Not started | - |
 | 4. Visual Avatar System | 0/3 | Not started | - |
 | 5. Enhanced Game Mechanics | 0/2 | Not started | - |

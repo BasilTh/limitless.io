@@ -14,20 +14,20 @@
 
 ### Authentication
 
-- [ ] **AUTH-01**: User can sign up with email and password
-- [ ] **AUTH-02**: User can log in with email and password
-- [ ] **AUTH-03**: User session persists across browser refresh
-- [ ] **AUTH-04**: User can log out
+- [x] **AUTH-01**: User can sign up with email and password
+- [x] **AUTH-02**: User can log in with email and password
+- [x] **AUTH-03**: User session persists across browser refresh
+- [x] **AUTH-04**: User can log out
 - [ ] **AUTH-05**: Unauthenticated users see a login/signup screen before the HUD
 
 ### Cloud State
 
-- [ ] **CLOUD-01**: User progress (XP, gold, level, rank) persists to Supabase
-- [ ] **CLOUD-02**: Daily quests and completion state persist to Supabase
-- [ ] **CLOUD-03**: Inventory (owned items, equipped items) persists to Supabase
-- [ ] **CLOUD-04**: Player profile (name, sigil, occupation, focus areas, path) persists to Supabase
-- [ ] **CLOUD-05**: Penalty/decay/failure streak state persists server-side
-- [ ] **CLOUD-06**: Save state is accessible on any device after login
+- [x] **CLOUD-01**: User progress (XP, gold, level, rank) persists to Supabase
+- [x] **CLOUD-02**: Daily quests and completion state persist to Supabase
+- [x] **CLOUD-03**: Inventory (owned items, equipped items) persists to Supabase
+- [x] **CLOUD-04**: Player profile (name, sigil, occupation, focus areas, path) persists to Supabase
+- [x] **CLOUD-05**: Penalty/decay/failure streak state persists server-side
+- [x] **CLOUD-06**: Save state is accessible on any device after login
 
 ### Code Architecture
 
@@ -99,17 +99,17 @@
 | MECH-03 | Phase 1 | Pending |
 | ARCH-04 | Phase 1 | Complete |
 | ARCH-05 | Phase 1 | Complete |
-| AUTH-01 | Phase 2 | Pending |
-| AUTH-02 | Phase 2 | Pending |
-| AUTH-03 | Phase 2 | Pending |
-| AUTH-04 | Phase 2 | Pending |
+| AUTH-01 | Phase 2 | Complete |
+| AUTH-02 | Phase 2 | Complete |
+| AUTH-03 | Phase 2 | Complete |
+| AUTH-04 | Phase 2 | Complete |
 | AUTH-05 | Phase 2 | Pending |
-| CLOUD-01 | Phase 2 | Pending |
-| CLOUD-02 | Phase 2 | Pending |
-| CLOUD-03 | Phase 2 | Pending |
-| CLOUD-04 | Phase 2 | Pending |
-| CLOUD-05 | Phase 2 | Pending |
-| CLOUD-06 | Phase 2 | Pending |
+| CLOUD-01 | Phase 2 | Complete |
+| CLOUD-02 | Phase 2 | Complete |
+| CLOUD-03 | Phase 2 | Complete |
+| CLOUD-04 | Phase 2 | Complete |
+| CLOUD-05 | Phase 2 | Complete |
+| CLOUD-06 | Phase 2 | Complete |
 | ARCH-01 | Phase 3 | Pending |
 | ARCH-02 | Phase 3 | Pending |
 | ARCH-03 | Phase 3 | Pending |
