@@ -286,6 +286,9 @@ export default function Page() {
   const [selectedArchetype, setSelectedArchetype] = useState<"power" | "wealth" | "ascension" | null>(null);
 
   // ── AI Brain state ────────────────────────────────────────────────────────
+  const [aiThinking, setAiThinking] = useState(0);
+  const startThinking = () => setAiThinking((n) => n + 1);
+  const stopThinking = () => setAiThinking((n) => Math.max(0, n - 1));
   const [questFlavors, setQuestFlavors] = useState<Record<string, string>>({});
   const [wardenMsg, setWardenMsg] = useState("");
   const [catalystIntro, setCatalystIntro] = useState("");
@@ -531,22 +534,29 @@ export default function Page() {
   }
 
   async function callAgent(userText: string, mode = introStage === "done" ? "system" : "architect") {
-    const messages = chatLog.map((m) => ({
-      role: m.from === "user" ? ("user" as const) : ("assistant" as const),
-      content: m.text,
-    }));
-    messages.push({ role: "user" as const, content: userText });
+    startThinking();
+    try {
+      const messages = chatLog.map((m) => ({
+        role: m.from === "user" ? ("user" as const) : ("assistant" as const),
+        content: m.text,
+      }));
+      messages.push({ role: "user" as const, content: userText });
 
-    const res = await fetch("/api/agent", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages, mode, context: { stage: introStage, profile: save.profile ?? null, level: save.level } }),
-    });
+      const res = await fetch("/api/agent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages, mode, context: { stage: introStage, profile: save.profile ?? null, level: save.level } }),
+      });
 
-    const ct = res.headers.get("content-type") ?? "";
-    if (ct.includes("application/json")) { systemSay(String((await res.json()).text)); return; }
-    const text = await res.text();
-    if (text.trim()) systemSay(text.trim());
+      const ct = res.headers.get("content-type") ?? "";
+      if (ct.includes("application/json")) { systemSay(String((await res.json()).text)); return; }
+      const text = await res.text();
+      if (text.trim()) systemSay(text.trim());
+    } catch {
+      systemSay("SYSTEM ERROR: Connection failed. Try again.");
+    } finally {
+      stopThinking();
+    }
   }
 
   async function callQuestmaster(quests: Quest[]) {
@@ -1023,6 +1033,12 @@ export default function Page() {
                     <span className={m.from === "system" && m.id === lastSystemMsgId ? "system-typed" : ""}>{m.text}</span>
                   </div>
                 ))}
+                {aiThinking > 0 && (
+                  <div className="max-w-[94%] self-start rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs leading-relaxed">
+                    <span className="text-white/55">SYS:</span>{" "}
+                    <span className="system-typed">SYSTEM PROCESSING...</span>
+                  </div>
+                )}
                 <div ref={chatEndRef} />
               </div>
             </div>
