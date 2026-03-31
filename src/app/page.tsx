@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { createClient } from "@/lib/supabase/client";
 import {
   Sword, Shield, Gem, Zap, Coins, Skull,
   LayoutDashboard, ShoppingBag, User, Terminal,
@@ -434,6 +435,12 @@ export default function Page() {
   }, [showInitScreen, save.profile]);
 
   // ── Helpers ───────────────────────────────────────────────────────────────
+  async function handleLogout() {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    window.location.href = "/login";
+  }
+
   function scrollToSection(id: string) {
     const el = document.getElementById(id);
     if (!el) return;
@@ -1438,6 +1445,14 @@ export default function Page() {
                       </InfoCard>
                     </motion.div>
                   )}
+                  <motion.div {...fadeUp(6)} className="mt-4">
+                    <button
+                      onClick={handleLogout}
+                      className="w-full py-2 rounded border border-white/10 bg-white/5 text-xs text-white/40 hover:text-white/60 hover:border-white/20 transition-colors tracking-widest uppercase"
+                    >
+                      LOGOUT
+                    </button>
+                  </motion.div>
                 </section>
               </>
             ) : (
@@ -1480,6 +1495,14 @@ export default function Page() {
                     </motion.div>
                   ))}
                 </div>
+                <motion.div {...fadeUp(4)} className="mt-4">
+                  <button
+                    onClick={handleLogout}
+                    className="w-full py-2 rounded border border-white/10 bg-white/5 text-xs text-white/40 hover:text-white/60 hover:border-white/20 transition-colors tracking-widest uppercase"
+                  >
+                    LOGOUT
+                  </button>
+                </motion.div>
               </section>
             )}
           </main>
