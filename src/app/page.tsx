@@ -779,7 +779,7 @@ export default function Page() {
                 <input
                   value={avatarInput} onChange={(e) => setAvatarInput(e.target.value)}
                   placeholder="Hunter name…" autoFocus
-                  className="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-white/20"
+                  className="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-3 text-sm text-white placeholder:text-white/30 focus-visible:ring-1 focus-visible:ring-purple-500/60 focus:border-white/20"
                 />
                 <div className="mt-3 grid grid-cols-3 gap-2">
                   {SIGIL_TYPES.map((s) => (
@@ -1054,7 +1054,7 @@ export default function Page() {
                   value={chatInput} onChange={(e) => setChatInput(e.target.value)}
                   disabled={locked}
                   placeholder={profileReady ? "quests / shop / character…" : "Reply…"}
-                  className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-xs text-white outline-none placeholder:text-white/30 focus:border-white/20"
+                  className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-xs text-white placeholder:text-white/30 focus-visible:ring-1 focus-visible:ring-purple-500/60 focus:border-white/20"
                 />
                 <button type="submit" disabled={locked}
                   className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-bold hover:bg-white/10 disabled:opacity-40 neon-button"
