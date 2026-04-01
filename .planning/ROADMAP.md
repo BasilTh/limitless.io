@@ -8,7 +8,7 @@ Seven phases transform limitless.io from a polished single-file prototype into a
 
 - [x] **Phase 1: AI Experience Fix** - Fix blinking cursor bug, add loading states, fix keyboard accessibility (completed 2026-03-31)
 - [ ] **Phase 2: Auth & Cloud Database** - Supabase auth + schema, migrate save state from localStorage to cloud
-- [ ] **Phase 3: Code Architecture** - Refactor page.tsx into components, centralize CSS color tokens
+- [x] **Phase 3: Code Architecture** - Refactor page.tsx into components, centralize CSS color tokens (completed 2026-04-01)
 - [ ] **Phase 4: Visual Avatar System** - 2D character avatar with item overlays and rarity auras
 - [ ] **Phase 5: Enhanced Game Mechanics** - Server-side midnight check, decay logic, streak enforcement
 - [ ] **Phase 6: Job Path Evolution** - AI task history analysis, path theme colors, exclusive Armory items
@@ -46,7 +46,7 @@ Plans:
 Plans:
 - [x] 02-01: Supabase setup — project, schema design, RLS policies, env vars, Next.js client
 - [x] 02-02: Auth UI — login/signup screens with HUD aesthetic, session provider, auth guards
-- [ ] 02-03: State migration — replace all localStorage read/write with Supabase queries, handle loading states
+- [x] 02-03: State migration — replace all localStorage read/write with Supabase queries, handle loading states
 
 ### Phase 3: Code Architecture
 **Goal**: Refactor the 1,420-line page.tsx into maintainable component modules and fix CSS token fragmentation
@@ -60,7 +60,7 @@ Plans:
 
 Plans:
 - [x] 03-01: Component extraction — split page.tsx into QuestDashboard, Armory, CharacterScreen, SystemStatus, modal components
-- [ ] 03-02: CSS token consolidation — move PURPLE/MAGENTA/RED/GOLD to CSS vars, replace all inline style={{ color }} references
+- [x] 03-02: CSS token consolidation — move PURPLE/MAGENTA/RED/GOLD to CSS vars, replace all inline style={{ color }} references
 
 ### Phase 4: Visual Avatar System
 **Goal**: Build a 2D character avatar on the Character screen that visually reflects equipped items and rarity auras
@@ -128,8 +128,8 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. AI Experience Fix | 3/3 | Complete   | 2026-03-31 |
-| 2. Auth & Cloud Database | 2/3 | In Progress|  |
-| 3. Code Architecture | 0/2 | Not started | - |
+| 2. Auth & Cloud Database | 3/3 | Complete   | 2026-04-01 |
+| 3. Code Architecture | 2/2 | Complete   | 2026-04-01 |
 | 4. Visual Avatar System | 0/3 | Not started | - |
 | 5. Enhanced Game Mechanics | 0/2 | Not started | - |
 | 6. Job Path Evolution | 0/3 | Not started | - |

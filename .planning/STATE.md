@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 03-code-architecture plan 03-01 (Component extraction)
-last_updated: "2026-03-31T23:38:54.511Z"
-last_activity: 2026-03-31
+status: executing
+stopped_at: Completed 03-code-architecture plan 03-02 (CSS token consolidation)
+last_updated: "2026-04-01T19:16:54.849Z"
+last_activity: 2026-04-01
 progress:
   total_phases: 7
-  completed_phases: 1
+  completed_phases: 3
   total_plans: 18
-  completed_plans: 6
+  completed_plans: 8
   percent: 0
 ---
 
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-31)
 
 **Core value:** A real accountability system disguised as an RPG — daily quests feel earned and consequences feel real.
-**Current focus:** Phase 2 — Auth & Cloud Database
+**Current focus:** Phase 03 — code-architecture
 
 ## Current Position
 
-Phase: 2 (Auth & Cloud Database) — EXECUTING
-Plan: 3 of 3
-Status: Phase complete — ready for verification
-Last activity: 2026-03-31
+Phase: 03 (code-architecture) — EXECUTING
+Plan: 2 of 2
+Status: Ready to execute
+Last activity: 2026-04-01
 
 Progress: [█░░░░░░░░░] 0%
 
@@ -57,6 +57,7 @@ Progress: [█░░░░░░░░░] 0%
 | Phase 02-auth-cloud-database P01 | 5 | 5 tasks | 8 files |
 | Phase 02-auth-cloud-database P02 | 5 | 3 tasks | 3 files |
 | Phase 03-code-architecture P01 | 19 | 2 tasks | 20 files |
+| Phase 03-code-architecture P02 | 35 | 3 tasks | 16 files |
 
 ## Accumulated Context
 
@@ -76,6 +77,8 @@ Recent decisions affecting current work:
 - [Phase 02-auth-cloud-database]: Hard navigation (window.location.href) for logout clears all client state cleanly
 - [Phase 03-code-architecture]: Extract dbLoad/dbSave to src/lib/game/persistence.ts to hit 300-line target — same behavior, better co-location
 - [Phase 03-code-architecture]: Extract AI calls to useAI.ts custom hook — encapsulates 4 Groq API call functions cleanly
+- [Phase 03-code-architecture]: InfoCard accent prop title text style={{ color: accent+bb }} kept as style prop — dynamic opacity on dynamic color cannot be a static CSS var reference
+- [Phase 03-code-architecture]: All brand neon colors defined as CSS custom properties in globals.css :root — consumed via text-[var(--color-X)] Tailwind arbitrary value syntax
 
 ### Pending Todos
 
@@ -87,6 +90,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-31T23:38:54.506Z
-Stopped at: Completed 03-code-architecture plan 03-01 (Component extraction)
+Last session: 2026-04-01T19:16:54.845Z
+Stopped at: Completed 03-code-architecture plan 03-02 (CSS token consolidation)
 Resume file: None

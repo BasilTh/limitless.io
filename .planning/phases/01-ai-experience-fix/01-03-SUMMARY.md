@@ -123,3 +123,10 @@ None - no placeholder data or TODO stubs introduced.
 ---
 *Phase: 01-ai-experience-fix*
 *Completed: 2026-03-31*
+
+## Self-Check: PASSED
+
+- FOUND: src/app/page.tsx
+- FOUND: .planning/phases/01-ai-experience-fix/01-03-SUMMARY.md
+- FOUND: commit 40d967c (feat: fix input focus rings)
+- FOUND: commit 8411ab0 (feat: aria-labels and Escape key)

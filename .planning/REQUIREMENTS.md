@@ -32,8 +32,8 @@
 ### Code Architecture
 
 - [x] **ARCH-01**: page.tsx split into focused component files — no single file exceeds 300 lines
-- [ ] **ARCH-02**: Color tokens (PURPLE, MAGENTA, RED, GOLD) defined as CSS custom properties, not JS constants
-- [ ] **ARCH-03**: All inline style={{ color }} calls replaced with CSS variable references
+- [x] **ARCH-02**: Color tokens (PURPLE, MAGENTA, RED, GOLD) defined as CSS custom properties, not JS constants
+- [x] **ARCH-03**: All inline style={{ color }} calls replaced with CSS variable references
 - [x] **ARCH-04**: Keyboard focus rings visible on all interactive inputs (outline-none removed from inputs)
 - [x] **ARCH-05**: Sidebar icon buttons have aria-label attributes
 
@@ -111,8 +111,8 @@
 | CLOUD-05 | Phase 2 | Complete |
 | CLOUD-06 | Phase 2 | Complete |
 | ARCH-01 | Phase 3 | Complete |
-| ARCH-02 | Phase 3 | Pending |
-| ARCH-03 | Phase 3 | Pending |
+| ARCH-02 | Phase 3 | Complete |
+| ARCH-03 | Phase 3 | Complete |
 | AVATAR-01 | Phase 4 | Pending |
 | AVATAR-02 | Phase 4 | Pending |
 | AVATAR-03 | Phase 4 | Pending |
