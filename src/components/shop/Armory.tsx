@@ -31,7 +31,7 @@ export function Armory({
   return (
     <section id="shop" className="mb-24">
       <motion.div {...fadeUp(0)} className="mb-6">
-        <div className="text-[10px] font-bold tracking-[0.22em] mb-1.5" style={{ color: "rgba(217,70,239,0.65)" }}>// EQUIPMENT STORE</div>
+        <div className="text-[10px] font-bold tracking-[0.22em] mb-1.5 text-[var(--color-magenta)]/65">// EQUIPMENT STORE</div>
         <div className="text-2xl font-black tracking-tight text-white" style={{ textShadow: "0 0 30px rgba(217,70,239,0.22)" }}>ARMORY</div>
         <div className="mt-1 text-sm text-white/45">Spend Gold on gear. Rarity increases glow.</div>
       </motion.div>

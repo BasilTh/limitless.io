@@ -20,7 +20,7 @@ export function CharacterScreen({ ownedIds, equipped, rusted }: CharacterScreenP
   return (
     <section id="character" className="mb-24">
       <motion.div {...fadeUp(0)} className="mb-6">
-        <div className="text-[10px] font-bold tracking-[0.22em] mb-1.5" style={{ color: "rgba(68,94,242,0.75)" }}>// HUNTER PROFILE</div>
+        <div className="text-[10px] font-bold tracking-[0.22em] mb-1.5 text-[var(--color-blue)]/75">// HUNTER PROFILE</div>
         <div className="text-2xl font-black tracking-tight text-white" style={{ textShadow: "0 0 30px rgba(68,94,242,0.20)" }}>CHARACTER</div>
         <div className="mt-1 text-sm text-white/45">Your loadout reflects your discipline.</div>
       </motion.div>

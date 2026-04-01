@@ -48,7 +48,7 @@ export function QuestDashboard({
     <section id="quests" className="mb-24">
       <motion.div {...fadeUp(0)} className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="text-[10px] font-bold tracking-[0.22em] mb-1.5" style={{ color: "rgba(168,85,247,0.65)" }}>// DAILY MISSION BOARD</div>
+          <div className="text-[10px] font-bold tracking-[0.22em] mb-1.5 text-[var(--color-purple)]/65">// DAILY MISSION BOARD</div>
           <div className="text-2xl font-black tracking-tight text-white" style={{ textShadow: "0 0 30px rgba(168,85,247,0.25)" }}>QUEST DASHBOARD</div>
           <div className="mt-1 text-sm text-white/45">{lastDayKey} · {completedCount}/{totalCount} complete</div>
         </div>
@@ -139,7 +139,7 @@ export function QuestDashboard({
                       <span>+{qxp} XP</span><span>+{qgold} G</span>
                     </div>
                   </div>
-                  <div className="shrink-0 text-xs" style={{ color: q.completed ? "rgba(255,255,255,0.65)" : "rgba(255,255,255,0.3)" }}>
+                  <div className={`shrink-0 text-xs ${q.completed ? "text-white/65" : "text-white/30"}`}>
                     {q.completed ? "✓ DONE" : "PENDING"}
                   </div>
                 </div>
