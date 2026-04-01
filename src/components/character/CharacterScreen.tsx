@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Sword, Shield, Gem } from "lucide-react";
 import { ITEM_POOL, SLOT_TYPES } from "@/lib/game/constants";
@@ -8,6 +8,8 @@ import { rarityToGlowClass, fadeUp } from "@/lib/game/helpers";
 import type { Item } from "@/lib/game/types";
 import { Avatar } from "@/app/character/Avatar";
 import { AvatarOverlays } from "@/app/character/AvatarOverlays";
+
+export type AppearanceKey = "base" | "face" | "outfit" | "weapon" | "trinket";
 
 export interface CharacterScreenProps {
   equipped: Partial<Record<"Weapon" | "Armor" | "Trinket", string>>;
@@ -21,9 +23,29 @@ export interface CharacterScreenProps {
     desc: string;
     cost: number;
   }>;
+  /** Called whenever the internal equippedAppearance state changes — used by The Awakening screen (plan 04-04) */
+  onAppearanceChange?: (appearance: Record<AppearanceKey, string>) => void;
 }
 
-export function CharacterScreen({ ownedIds, equipped, rusted, itemPool = ITEM_POOL }: CharacterScreenProps) {
+export function CharacterScreen({ ownedIds, equipped, rusted, itemPool = ITEM_POOL, onAppearanceChange }: CharacterScreenProps) {
+  const [equippedAppearance, setEquippedAppearance] = useState<Record<AppearanceKey, string>>({
+    base: "default",
+    face: "default",
+    outfit: "default",
+    weapon: "none",
+    trinket: "none",
+  });
+
+  const updateAppearance = React.useCallback(
+    (updates: Partial<Record<AppearanceKey, string>>) => {
+      setEquippedAppearance((prev) => {
+        const next = { ...prev, ...updates };
+        onAppearanceChange?.(next);
+        return next;
+      });
+    },
+    [onAppearanceChange],
+  );
   const ownedItems = itemPool.filter((i) => ownedIds.includes(i.id));
 
   // Build itemPool shape expected by AvatarOverlays
