@@ -82,7 +82,7 @@ export function AvatarModal({
 
             {/* Sigil selection — 3 card grid */}
             <div className="grid grid-cols-3 gap-3 mb-6">
-              {(SIGIL_TYPES as AvatarSigil[]).map((s) => {
+              {(SIGIL_TYPES as unknown as AvatarSigil[]).map((s) => {
                 const detail = SIGIL_DETAILS[s];
                 const selected = sigilChoice === s;
                 return (

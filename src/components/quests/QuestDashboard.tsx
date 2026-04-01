@@ -79,42 +79,41 @@ export function QuestDashboard({
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#a855f7] to-[#d946ef] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
               {/* Inner card */}
               <div className="relative quest-boss">
-              <AnimatePresence>
-                {lastCompletedId === q.id && (
-                  <motion.div className="pointer-events-none absolute inset-0 rounded-[20px]"
-                    initial={{ opacity: 1 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}
-                    style={{ background: "radial-gradient(circle, rgba(217,70,239,0.55) 0%, transparent 70%)", boxShadow: "0 0 50px rgba(217,70,239,0.5)" }}
-                  />
-                )}
-              </AnimatePresence>
-              <div className="p-5 md:p-6">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="min-w-0 flex-1">
-                    <div className="mb-3 flex items-center gap-2">
-                      <span className="text-[11px] font-bold tracking-widest text-[var(--color-magenta)]">★ BOSS GATE</span>
-                      {mult && mult > 1 && (
-                        <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-[var(--color-magenta)]">PATH ×{mult}</span>
-                      )}
+                <AnimatePresence>
+                  {lastCompletedId === q.id && (
+                    <motion.div className="pointer-events-none absolute inset-0 rounded-[20px]"
+                      initial={{ opacity: 1 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}
+                      style={{ background: "radial-gradient(circle, rgba(217,70,239,0.55) 0%, transparent 70%)", boxShadow: "0 0 50px rgba(217,70,239,0.5)" }}
+                    />
+                  )}
+                </AnimatePresence>
+                <div className="p-5 md:p-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="min-w-0 flex-1">
+                      <div className="mb-3 flex items-center gap-2">
+                        <span className="text-[11px] font-bold tracking-widest text-[var(--color-magenta)]">★ BOSS GATE</span>
+                        {mult && mult > 1 && (
+                          <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-[var(--color-magenta)]">PATH ×{mult}</span>
+                        )}
+                      </div>
+                      <div className="text-base font-semibold leading-snug text-white">{questFlavors[q.id] ?? q.title}</div>
+                      <div className="mt-2 flex items-center gap-3 text-xs text-white/45">
+                        <span className="flex items-center gap-1"><Zap size={10} className="text-[var(--color-purple)]" /> +{qxp} XP</span>
+                        <span className="flex items-center gap-1"><Coins size={10} className="text-[var(--color-gold)]" /> +{qgold} G</span>
+                      </div>
                     </div>
-                    <div className="text-base font-semibold leading-snug text-white">{questFlavors[q.id] ?? q.title}</div>
-                    <div className="mt-2 flex items-center gap-3 text-xs text-white/45">
-                      <span className="flex items-center gap-1"><Zap size={10} className="text-[var(--color-purple)]" /> +{qxp} XP</span>
-                      <span className="flex items-center gap-1"><Coins size={10} className="text-[var(--color-gold)]" /> +{qgold} G</span>
-                    </div>
+                    <button onClick={() => onToggleQuest(q.id)} disabled={locked}
+                      className="shrink-0 rounded-xl border px-4 py-2.5 text-sm font-black tracking-widest transition-all disabled:opacity-40 neon-button"
+                      style={{
+                        borderColor: q.completed ? "rgba(255,255,255,0.18)" : "rgba(217,70,239,0.50)",
+                        color: q.completed ? "rgba(255,255,255,0.55)" : "var(--color-magenta)",
+                        background: q.completed ? "rgba(255,255,255,0.05)" : "rgba(217,70,239,0.10)",
+                        boxShadow: q.completed ? "none" : "0 0 22px rgba(217,70,239,0.28)",
+                      }}
+                    >{q.completed ? "✓ CLEARED" : "ENTER GATE →"}</button>
                   </div>
-                  <button onClick={() => onToggleQuest(q.id)} disabled={locked}
-                    className="shrink-0 rounded-xl border px-4 py-2.5 text-sm font-black tracking-widest transition-all disabled:opacity-40 neon-button"
-                    style={{
-                      borderColor: q.completed ? "rgba(255,255,255,0.18)" : "rgba(217,70,239,0.50)",
-                      color: q.completed ? "rgba(255,255,255,0.55)" : "var(--color-magenta)",
-                      background: q.completed ? "rgba(255,255,255,0.05)" : "rgba(217,70,239,0.10)",
-                      boxShadow: q.completed ? "none" : "0 0 22px rgba(217,70,239,0.28)",
-                    }}
-                  >{q.completed ? "✓ CLEARED" : "ENTER GATE →"}</button>
                 </div>
               </div>
-            </div>
-            </div>
             </div>
           </motion.div>
         );
@@ -131,39 +130,38 @@ export function QuestDashboard({
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#a855f7] to-[#d946ef] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
               {/* Inner card */}
               <div className="relative quest-elite">
-              <AnimatePresence>
-                {lastCompletedId === q.id && (
-                  <motion.div className="pointer-events-none absolute inset-0 rounded-[18px]"
-                    initial={{ opacity: 1 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}
-                    style={{ background: "radial-gradient(circle, rgba(168,85,247,0.45) 0%, transparent 70%)" }}
-                  />
-                )}
-              </AnimatePresence>
-              <button onClick={() => onToggleQuest(q.id)} disabled={locked} className="w-full p-4 text-left disabled:opacity-40">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <div className="mb-2 flex items-center gap-2">
-                      <span className="text-[11px] font-bold tracking-wider text-[var(--color-purple)]">◆ ELITE</span>
-                      {mult && mult > 1 && (
-                        <span className="rounded border border-white/10 px-1.5 py-0.5 text-[10px] text-[var(--color-purple)]">PATH ×{mult}</span>
-                      )}
+                <AnimatePresence>
+                  {lastCompletedId === q.id && (
+                    <motion.div className="pointer-events-none absolute inset-0 rounded-[18px]"
+                      initial={{ opacity: 1 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}
+                      style={{ background: "radial-gradient(circle, rgba(168,85,247,0.45) 0%, transparent 70%)" }}
+                    />
+                  )}
+                </AnimatePresence>
+                <button onClick={() => onToggleQuest(q.id)} disabled={locked} className="w-full p-4 text-left disabled:opacity-40">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="mb-2 flex items-center gap-2">
+                        <span className="text-[11px] font-bold tracking-wider text-[var(--color-purple)]">◆ ELITE</span>
+                        {mult && mult > 1 && (
+                          <span className="rounded border border-white/10 px-1.5 py-0.5 text-[10px] text-[var(--color-purple)]">PATH ×{mult}</span>
+                        )}
+                      </div>
+                      <div className="text-sm text-white">{questFlavors[q.id] ?? q.title}</div>
+                      <div className="mt-1.5 flex items-center gap-3 text-xs text-white/45">
+                        <span>+{qxp} XP</span><span>+{qgold} G</span>
+                      </div>
                     </div>
-                    <div className="text-sm text-white">{questFlavors[q.id] ?? q.title}</div>
-                    <div className="mt-1.5 flex items-center gap-3 text-xs text-white/45">
-                      <span>+{qxp} XP</span><span>+{qgold} G</span>
+                    <div className={`shrink-0 text-xs ${q.completed ? "text-white/65" : "text-white/30"}`}>
+                      {q.completed ? "✓ DONE" : "PENDING"}
                     </div>
                   </div>
-                  <div className={`shrink-0 text-xs ${q.completed ? "text-white/65" : "text-white/30"}`}>
-                    {q.completed ? "✓ DONE" : "PENDING"}
+                  <div className="mt-3 h-0.5 w-full overflow-hidden rounded-full bg-white/10">
+                    <motion.div className="h-full rounded-full bg-[var(--color-purple)]"
+                      animate={{ width: q.completed ? "100%" : "0%" }} transition={{ duration: 0.5 }} />
                   </div>
-                </div>
-                <div className="mt-3 h-0.5 w-full overflow-hidden rounded-full bg-white/10">
-                  <motion.div className="h-full rounded-full bg-[var(--color-purple)]"
-                    animate={{ width: q.completed ? "100%" : "0%" }} transition={{ duration: 0.5 }} />
-                </div>
-              </button>
-            </div>
-            </div>
+                </button>
+              </div>
             </div>
           </motion.div>
         );
@@ -183,33 +181,32 @@ export function QuestDashboard({
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#a855f7] to-[#d946ef] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
                     {/* Inner card */}
                     <div className="relative quest-common">
-                    <AnimatePresence>
-                      {lastCompletedId === q.id && (
-                        <motion.div className="pointer-events-none absolute inset-0 rounded-[14px]"
-                          initial={{ opacity: 1 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}
-                          style={{ background: "radial-gradient(circle, rgba(168,85,247,0.35) 0%, transparent 70%)" }}
-                        />
-                      )}
-                    </AnimatePresence>
-                    <button onClick={() => onToggleQuest(q.id)} disabled={locked} className="w-full p-3 text-left disabled:opacity-40">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0 flex-1">
-                          <div className="mb-1 text-[10px] font-semibold tracking-widest text-white/35">COMMON</div>
-                          <div className="text-xs leading-snug text-white/80">{questFlavors[q.id] ?? q.title}</div>
-                          <div className="mt-1.5 text-[10px] text-white/35">+{qxp} XP · +{qgold} G</div>
+                      <AnimatePresence>
+                        {lastCompletedId === q.id && (
+                          <motion.div className="pointer-events-none absolute inset-0 rounded-[14px]"
+                            initial={{ opacity: 1 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}
+                            style={{ background: "radial-gradient(circle, rgba(168,85,247,0.35) 0%, transparent 70%)" }}
+                          />
+                        )}
+                      </AnimatePresence>
+                      <button onClick={() => onToggleQuest(q.id)} disabled={locked} className="w-full p-3 text-left disabled:opacity-40">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0 flex-1">
+                            <div className="mb-1 text-[10px] font-semibold tracking-widest text-white/35">COMMON</div>
+                            <div className="text-xs leading-snug text-white/80">{questFlavors[q.id] ?? q.title}</div>
+                            <div className="mt-1.5 text-[10px] text-white/35">+{qxp} XP · +{qgold} G</div>
+                          </div>
+                          <div className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg border transition-all duration-200"
+                            style={{
+                              borderColor: q.completed ? "rgba(168,85,247,0.60)" : "rgba(255,255,255,0.16)",
+                              background: q.completed ? "rgba(168,85,247,0.22)" : "transparent",
+                              boxShadow: q.completed ? "0 0 10px rgba(168,85,247,0.35)" : "none",
+                            }}>
+                            {q.completed && <svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="rgba(168,85,247,0.95)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>}
+                          </div>
                         </div>
-                        <div className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg border transition-all duration-200"
-                          style={{
-                            borderColor: q.completed ? "rgba(168,85,247,0.60)" : "rgba(255,255,255,0.16)",
-                            background: q.completed ? "rgba(168,85,247,0.22)" : "transparent",
-                            boxShadow: q.completed ? "0 0 10px rgba(168,85,247,0.35)" : "none",
-                          }}>
-                          {q.completed && <svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="rgba(168,85,247,0.95)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>}
-                        </div>
-                      </div>
-                    </button>
-                  </div>
-                  </div>
+                      </button>
+                    </div>
                   </div>
                 </motion.div>
               );
