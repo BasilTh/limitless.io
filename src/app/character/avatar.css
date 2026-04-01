@@ -1,0 +1,61 @@
+/* src/app/character/avatar.css */
+/* Avatar silhouette styles — slot anchors, rusted state, reduced-motion compat */
+
+/* ── Wrapper base ─────────────────────────────────────────────────────────── */
+.avatar-base {
+  position: relative;
+  display: inline-block;
+  width: 180px;
+  /* Allow overlays to position absolutely within this container */
+}
+
+/* ── Rust / decay state — per AVATAR-06 ──────────────────────────────────── */
+/* Mirrors .item-rusted pattern from SystemGlow.css but scoped to avatar wrapper */
+.avatar-rusted {
+  position: relative;
+  display: inline-block;
+  width: 180px;
+  filter: grayscale(0.92) saturate(0.25) brightness(0.82) !important;
+}
+
+/* Ensure all child overlays inherit the grayscale (parent handles it) */
+.avatar-rusted * {
+  filter: none;
+}
+
+/* ── Slot anchors — zero-size, define overlay origin ─────────────────────── */
+.avatar-slot-anchor {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* ── Slot-specific positions (percentages within the 180×300 avatar) ─────── */
+
+/* Weapon: right arm area, ~55% from top, ~72% from left */
+.avatar-slot-anchor[data-slot="Weapon"] {
+  top: 42%;
+  left: 72%;
+}
+
+/* Armor: torso center, ~38% from top, centered */
+.avatar-slot-anchor[data-slot="Armor"] {
+  top: 38%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Trinket: above head, ~2% from top, centered — halo/ring zone */
+.avatar-slot-anchor[data-slot="Trinket"] {
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ── Forward-compat: reduced-motion guard for Plan 04-02 legendary pulse ─── */
+@media (prefers-reduced-motion: reduce) {
+  .avatar-legendary-aura {
+    animation: none !important;
+  }
+}
