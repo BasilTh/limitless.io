@@ -268,7 +268,7 @@ export default function Page() {
                 <div className="mb-12 h-px bg-white/6" />
                 <Armory ownedIds={save.inventory.ownedIds} equipped={save.inventory.equipped} gold={save.gold} penaltyActive={save.penaltyActive} rusted={save.rusted} onBuy={buyItem} onEquip={equipItem} />
                 <div className="mb-12 h-px bg-white/6" />
-                <CharacterScreen ownedIds={save.inventory.ownedIds} equipped={save.inventory.equipped} rusted={save.rusted} />
+                <CharacterScreen ownedIds={save.inventory.ownedIds} equipped={save.inventory.equipped} rusted={save.rusted} itemPool={ITEM_POOL} />
                 <div className="mb-12 h-px bg-white/6" />
                 <SystemStatus profile={save.profile} failureDays={save.failureDays} selectedPath={save.selectedPath} pathUnlocked={save.pathUnlocked} penaltyActive={save.penaltyActive} decayActive={save.decayActive} profileReady={profileReady} onLogout={handleLogout} />
               </>
