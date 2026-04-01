@@ -15,6 +15,24 @@ interface AvatarModalProps {
   onConfirm: () => void;
 }
 
+const SIGIL_DETAILS: Record<AvatarSigil, { icon: React.ReactNode; label: string; sub: string }> = {
+  blade: {
+    icon: <Sword size={24} />,
+    label: "BLADE",
+    sub: "Precision & Edge",
+  },
+  wolf: {
+    icon: <Zap size={24} />,
+    label: "WOLF",
+    sub: "Speed & Instinct",
+  },
+  crown: {
+    icon: <Crown size={24} />,
+    label: "CROWN",
+    sub: "Wisdom & Power",
+  },
+};
+
 export function AvatarModal({
   visible,
   avatarInput,
@@ -26,45 +44,80 @@ export function AvatarModal({
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div className="sl-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        <motion.div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          {/* Radial purple glow background */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.1)_0%,transparent_70%)]" />
+
+          {/* Center panel */}
           <motion.div
-            className="sl-panel"
-            initial={{ y: 16, scale: 0.98, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }}
-            exit={{ y: 10, scale: 0.98, opacity: 0 }}
+            className="relative max-w-lg w-full mx-4 p-8 rounded-2xl bg-black/90 border border-[#a855f7]/20 backdrop-blur-md"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 240, damping: 22 }}
           >
-            <div className="sl-frame" />
-            <div className="sl-header">
-              <div className="sl-badge"><span className="text-white/80">★</span></div>
-              <div className="sl-title">CHOOSE YOUR IDENTITY</div>
-            </div>
-            <div className="sl-body">Enter your <em>Hunter name</em> and choose a sigil.</div>
-            <div className="px-[18px] pb-4">
+            {/* Header */}
+            <p className="text-[#a855f7]/60 text-xs font-mono tracking-widest uppercase mb-1">
+              // IDENTITY PROTOCOL
+            </p>
+            <h1 className="text-2xl font-black text-white tracking-tight mb-6">
+              CHOOSE YOUR IDENTITY
+            </h1>
+
+            {/* Hunter name input */}
+            <div className="relative flex items-center w-full p-1 rounded-full bg-[#0a0a0a] border border-white/10 focus-within:border-[#a855f7] focus-within:shadow-[0_0_15px_rgba(168,85,247,0.3)] transition-all duration-300 mt-6 mb-6">
               <input
-                value={avatarInput} onChange={(e) => onAvatarInputChange(e.target.value)}
-                placeholder="Hunter name…" autoFocus
-                className="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-3 text-sm text-white placeholder:text-white/30 focus-visible:ring-1 focus-visible:ring-purple-500/60 focus:border-white/20"
+                value={avatarInput}
+                onChange={(e) => onAvatarInputChange(e.target.value)}
+                placeholder="Enter your hunter designation..."
+                autoFocus
+                className="w-full px-5 py-3 text-sm text-gray-200 bg-transparent outline-none placeholder-gray-600 font-mono"
               />
-              <div className="mt-3 grid grid-cols-3 gap-2">
-                {SIGIL_TYPES.map((s) => (
-                  <button key={s} onClick={() => onSigilChange(s)} className={["sl-btn text-center", sigilChoice === s ? "primary" : ""].join(" ")}>
-                    <div className="flex justify-center mb-1">
-                      {s === "blade"
-                        ? <Sword size={20} color={sigilChoice === s ? "rgba(168,85,247,0.9)" : "rgba(255,255,255,0.45)"} />
-                        : s === "wolf"
-                        ? <Zap size={20} color={sigilChoice === s ? "rgba(68,94,242,0.9)" : "rgba(255,255,255,0.45)"} />
-                        : <Crown size={20} color={sigilChoice === s ? "rgba(217,70,239,0.9)" : "rgba(255,255,255,0.45)"} />}
-                    </div>
-                    <div className="text-xs capitalize text-white/70">{s}</div>
-                  </button>
-                ))}
-              </div>
-              <button
-                disabled={!avatarInput.trim()}
-                onClick={onConfirm}
-                className="mt-4 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold hover:bg-white/10 disabled:opacity-40 neon-button text-[var(--color-purple)]"
-              >Confirm Identity</button>
             </div>
+
+            {/* Sigil selection — 3 card grid */}
+            <div className="grid grid-cols-3 gap-3 mb-6">
+              {(SIGIL_TYPES as AvatarSigil[]).map((s) => {
+                const detail = SIGIL_DETAILS[s];
+                const selected = sigilChoice === s;
+                return (
+                  <button
+                    key={s}
+                    onClick={() => onSigilChange(s)}
+                    className={[
+                      "relative p-4 rounded-xl border cursor-pointer transition-all duration-200 text-center",
+                      selected
+                        ? "border-[#a855f7] bg-[#a855f7]/10 shadow-[0_0_20px_rgba(168,85,247,0.3)]"
+                        : "border-white/10 bg-white/5 hover:border-[#a855f7]/50",
+                    ].join(" ")}
+                  >
+                    <div className={["flex justify-center mb-2", selected ? "text-[#a855f7]" : "text-white/40"].join(" ")}>
+                      {detail.icon}
+                    </div>
+                    <div className={["text-sm font-mono font-bold tracking-wide", selected ? "text-[#a855f7]" : "text-white/60"].join(" ")}>
+                      {detail.label}
+                    </div>
+                    <div className="text-xs text-white/35 font-mono mt-0.5">
+                      {detail.sub}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Confirm button */}
+            <button
+              disabled={!avatarInput.trim()}
+              onClick={onConfirm}
+              className="mt-2 relative inline-flex w-full items-center justify-center px-8 py-3 font-mono font-bold text-white transition-all duration-300 bg-black border-2 border-[#a855f7] rounded-xl hover:shadow-[0_0_40px_#a855f7] hover:bg-[#a855f7]/10 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              CONFIRM IDENTITY
+            </button>
           </motion.div>
         </motion.div>
       )}
