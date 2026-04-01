@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-visual-avatar-system plan 04-01 (Avatar SVG silhouette)
-last_updated: "2026-04-01T19:44:26.290Z"
+stopped_at: Completed 04-visual-avatar-system plan 04-02 (AvatarOverlays and rarity aura)
+last_updated: "2026-04-01T19:55:03.970Z"
 last_activity: 2026-04-01
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 12
-  completed_plans: 8
+  completed_plans: 9
   percent: 0
 ---
 
@@ -26,9 +26,9 @@ See: .planning/PROJECT.md (updated 2026-03-31)
 ## Current Position
 
 Phase: 04 (visual-avatar-system) — EXECUTING
-Plan: 1 of 3
-Status: Executing Phase 04
-Last activity: 2026-04-01 -- Phase 04 execution started
+Plan: 2 of 3
+Status: Ready to execute
+Last activity: 2026-04-01
 
 Progress: [█░░░░░░░░░] 0%
 
@@ -59,6 +59,7 @@ Progress: [█░░░░░░░░░] 0%
 | Phase 03-code-architecture P01 | 19 | 2 tasks | 20 files |
 | Phase 03-code-architecture P02 | 35 | 3 tasks | 16 files |
 | Phase 04-visual-avatar-system P01 | 5 | 2 tasks | 2 files |
+| Phase 04-visual-avatar-system P02 | 3 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -82,6 +83,9 @@ Recent decisions affecting current work:
 - [Phase 03-code-architecture]: All brand neon colors defined as CSS custom properties in globals.css :root — consumed via text-[var(--color-X)] Tailwind arbitrary value syntax
 - [Phase 04-visual-avatar-system]: Inline SVG with zero-size slot anchor divs for Avatar — Plan 04-02 layers item overlays via data-slot anchors
 - [Phase 04-visual-avatar-system]: Single parent filter for avatar-rusted class — children receive filter:none to prevent double-application
+- [Phase 04-visual-avatar-system]: AvatarOverlays renders as React Fragment over Avatar.tsx relative container — no extra wrapper needed
+- [Phase 04-visual-avatar-system]: Box-shadow-only aura ring (no border/fill) for clean grayscale filter behavior in rusted state
+- [Phase 04-visual-avatar-system]: getHighestRarity walks ORDER array deterministically — Legendary wins over lower rarities in mixed loadouts
 
 ### Pending Todos
 
@@ -93,6 +97,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-01T19:44:26.285Z
-Stopped at: Completed 04-visual-avatar-system plan 04-01 (Avatar SVG silhouette)
+Last session: 2026-04-01T19:55:03.965Z
+Stopped at: Completed 04-visual-avatar-system plan 04-02 (AvatarOverlays and rarity aura)
 Resume file: None
