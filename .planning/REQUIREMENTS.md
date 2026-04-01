@@ -39,12 +39,12 @@
 
 ### Visual Avatar System
 
-- [ ] **AVATAR-01**: Character screen renders a 2D avatar silhouette representing the player
+- [x] **AVATAR-01**: Character screen renders a 2D avatar silhouette representing the player
 - [ ] **AVATAR-02**: Equipping a Weapon slot item updates the avatar with a visible weapon asset/overlay
 - [ ] **AVATAR-03**: Equipping an Armor slot item updates the avatar with an armor visual
 - [ ] **AVATAR-04**: Equipping a Trinket slot item adds a rarity-appropriate neon aura/glow to the avatar
 - [ ] **AVATAR-05**: Legendary items produce a pulsing animated aura on the avatar
-- [ ] **AVATAR-06**: Rust/decay state applies grayscale filter to avatar and all equipped item visuals
+- [x] **AVATAR-06**: Rust/decay state applies grayscale filter to avatar and all equipped item visuals
 
 ### Game Mechanics
 
@@ -113,12 +113,12 @@
 | ARCH-01 | Phase 3 | Complete |
 | ARCH-02 | Phase 3 | Complete |
 | ARCH-03 | Phase 3 | Complete |
-| AVATAR-01 | Phase 4 | Pending |
+| AVATAR-01 | Phase 4 | Complete |
 | AVATAR-02 | Phase 4 | Pending |
 | AVATAR-03 | Phase 4 | Pending |
 | AVATAR-04 | Phase 4 | Pending |
 | AVATAR-05 | Phase 4 | Pending |
-| AVATAR-06 | Phase 4 | Pending |
+| AVATAR-06 | Phase 4 | Complete |
 | MECH-01 | Phase 5 | Pending |
 | MECH-02 | Phase 5 | Pending |
 | PATH-01 | Phase 6 | Pending |
