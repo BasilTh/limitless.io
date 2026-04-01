@@ -12,6 +12,7 @@ export type UserProfile = {
   occupation: string;
   focusAreas: FocusArea[];
   category: "interior_design" | "developer" | "student" | "generic";
+  awakeningDone?: boolean;
 };
 
 export type QuestTag =

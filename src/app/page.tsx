@@ -16,6 +16,7 @@ import { JobSelectionModal }  from "@/components/modals/JobSelectionModal";
 import { CorruptionLockdown } from "@/components/modals/CorruptionLockdown";
 import { RankUpToast }        from "@/components/modals/RankUpToast";
 import { InitCinematic }      from "@/components/modals/InitCinematic";
+import { AwakeningScreen }    from "@/components/modals/AwakeningScreen";
 import { Navbar }             from "@/components/layout/Navbar";
 import { Sidebar }            from "@/components/layout/Sidebar";
 import { ChatPanel }          from "@/components/layout/ChatPanel";
@@ -50,7 +51,7 @@ export default function Page() {
   const paths = useMemo(() => (save.profile ? buildPathsFor(save.profile.category) : []), [save.profile]);
 
   const profileReady = !!save.profile && !!save.profile.age && !!save.profile.occupation && save.profile.focusAreas.length === 3;
-  const introStage = !save.profile ? "challenge" : save.profile.accepted !== true ? "declined" : !save.profile.avatarName ? "avatar" : !profileReady ? "interview" : "done";
+  const introStage = !save.profile ? "challenge" : save.profile.accepted !== true ? "declined" : !save.profile.avatarName ? "avatar" : !profileReady ? "interview" : !save.profile.awakeningDone ? "awakening" : "done";
 
   const systemSay = (text: string) => setChatLog((p) => [...p, { id: uid("sys"), from: "system" as const, text }]);
 
@@ -251,12 +252,19 @@ export default function Page() {
         onAvatarInputChange={setAvatarInput} onSigilChange={setSigilChoice}
         onConfirm={() => { const name = avatarInput.trim(); if (!name) return; setSave((s) => ({ ...s, profile: { ...ensureProfile(s.profile), avatarName: name, avatarSigil: sigilChoice } })); setAvatarInput(""); systemSay(`SYSTEM: Identity confirmed. Welcome, ${name}.`); void callAgent(`My hunter name is ${name} and my sigil is ${sigilChoice}.`); }}
       />
+      <AwakeningScreen
+        visible={introStage === "awakening"}
+        onComplete={(_appearance) => {
+          setSave((s) => ({ ...s, profile: { ...ensureProfile(s.profile), awakeningDone: true } }));
+          systemSay("SYSTEM: Initialization complete. Welcome, Hunter.");
+        }}
+      />
       <JobSelectionModal visible={shouldShowJobSelection} paths={paths} catalystIntro={catalystIntro} occupation={save.profile?.occupation ?? ""} locked={locked} onSelectPath={selectPath} HUD_GLOW={HUD_GLOW} HUD_GLOW_SOFT={HUD_GLOW_SOFT} />
       <CorruptionLockdown visible={save.penaltyActive} penaltyQuest={save.penaltyQuest} failureDays={save.failureDays} decayActive={save.decayActive} wardenMsg={wardenMsg} onComplete={completePenaltyQuest} />
       <RankUpToast rankNotice={rankNotice} />
       <InitCinematic visible={showInitScreen} selectedArchetype={selectedArchetype} lastDayKey={save.lastDayKey} onSelectArchetype={setSelectedArchetype} onDismiss={dismissInitScreen} />
 
-      {!showInitScreen && (
+      {!showInitScreen && introStage === "done" && (
         <>
           <Navbar xp={save.xp} gold={save.gold} level={save.level} avatarName={save.profile?.avatarName} />
           <Sidebar activeSection={activeSection} profileReady={profileReady} locked={locked} onNavigate={scrollToSection} />
