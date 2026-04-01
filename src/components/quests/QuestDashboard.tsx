@@ -71,7 +71,12 @@ export function QuestDashboard({
         const { xp: qxp, gold: qgold, mult } = rewardForQuest(q, selectedPath);
         return (
           <motion.div key={q.id} {...fadeUp(i + 2)} className="mb-4">
-            <div className="quest-boss">
+            {/* Outer wrapper with gradient glow */}
+            <div className="relative w-full overflow-hidden rounded-2xl p-[1px] group cursor-pointer transition-transform duration-300 hover:-translate-y-1">
+              {/* Animated glow layer */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#a855f7] to-[#d946ef] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
+              {/* Inner card */}
+              <div className="relative quest-boss">
               <AnimatePresence>
                 {lastCompletedId === q.id && (
                   <motion.div className="pointer-events-none absolute inset-0 rounded-[20px]"
@@ -107,6 +112,8 @@ export function QuestDashboard({
                 </div>
               </div>
             </div>
+            </div>
+            </div>
           </motion.div>
         );
       })}
@@ -116,7 +123,12 @@ export function QuestDashboard({
         const { xp: qxp, gold: qgold, mult } = rewardForQuest(q, selectedPath);
         return (
           <motion.div key={q.id} {...fadeUp(bossQuests.length + i + 2)} className="mb-3">
-            <div className="quest-elite">
+            {/* Outer wrapper with gradient glow */}
+            <div className="relative w-full overflow-hidden rounded-2xl p-[1px] group cursor-pointer transition-transform duration-300 hover:-translate-y-1">
+              {/* Animated glow layer */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#a855f7] to-[#d946ef] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
+              {/* Inner card */}
+              <div className="relative quest-elite">
               <AnimatePresence>
                 {lastCompletedId === q.id && (
                   <motion.div className="pointer-events-none absolute inset-0 rounded-[18px]"
@@ -149,6 +161,8 @@ export function QuestDashboard({
                 </div>
               </button>
             </div>
+            </div>
+            </div>
           </motion.div>
         );
       })}
@@ -161,7 +175,12 @@ export function QuestDashboard({
               const { xp: qxp, gold: qgold } = rewardForQuest(q, selectedPath);
               return (
                 <motion.div key={q.id} {...fadeUp(bossQuests.length + eliteQuests.length + i + 2)}>
-                  <div className="quest-common">
+                  {/* Outer wrapper with gradient glow */}
+                  <div className="relative w-full overflow-hidden rounded-2xl p-[1px] group cursor-pointer transition-transform duration-300 hover:-translate-y-1">
+                    {/* Animated glow layer */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#a855f7] to-[#d946ef] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
+                    {/* Inner card */}
+                    <div className="relative quest-common">
                     <AnimatePresence>
                       {lastCompletedId === q.id && (
                         <motion.div className="pointer-events-none absolute inset-0 rounded-[14px]"
@@ -187,6 +206,8 @@ export function QuestDashboard({
                         </div>
                       </div>
                     </button>
+                  </div>
+                  </div>
                   </div>
                 </motion.div>
               );
