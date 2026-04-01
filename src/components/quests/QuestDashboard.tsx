@@ -46,7 +46,9 @@ export function QuestDashboard({
 
   return (
     <section id="quests" className="mb-24">
-      <motion.div {...fadeUp(0)} className="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <motion.div {...fadeUp(0)} className="relative mb-6 flex flex-wrap items-end justify-between gap-3">
+        {/* Radial glow */}
+        <div className="absolute -top-8 left-0 w-48 h-24 bg-[#a855f7]/5 blur-3xl rounded-full pointer-events-none" aria-hidden="true" />
         <div>
           <div className="text-[10px] font-bold tracking-[0.22em] mb-1.5 text-[var(--color-purple)]/65">// DAILY MISSION BOARD</div>
           <div className="text-2xl font-black tracking-tight text-white" style={{ textShadow: "0 0 30px rgba(168,85,247,0.25)" }}>QUEST DASHBOARD</div>

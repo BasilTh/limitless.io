@@ -56,9 +56,11 @@ export function CharacterScreen({ ownedIds, equipped, rusted, itemPool = ITEM_PO
   }));
 
   return (
-    <section id="character" className="mb-24">
+    <section id="character" className="mb-32">
       {/* Section header */}
-      <motion.div {...fadeUp(0)} className="mb-6">
+      <motion.div {...fadeUp(0)} className="relative mb-8">
+        {/* Radial glow */}
+        <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-64 h-32 bg-[#a855f7]/5 blur-3xl rounded-full pointer-events-none" aria-hidden="true" />
         <div className="text-[10px] font-bold tracking-[0.22em] mb-1.5 text-[var(--color-blue)]/75">// HUNTER PROFILE</div>
         <div className="text-2xl font-black tracking-tight text-white" style={{ textShadow: "0 0 30px rgba(68,94,242,0.20)" }}>CHARACTER</div>
         <div className="mt-1 text-sm text-white/45">Your loadout reflects your discipline.</div>
@@ -73,7 +75,7 @@ export function CharacterScreen({ ownedIds, equipped, rusted, itemPool = ITEM_PO
       </motion.div>
 
       {/* Equipment slots grid — 3 cols */}
-      <div className="grid gap-4 md:grid-cols-3 mb-4">
+      <div className="grid gap-5 md:grid-cols-3 mb-4">
         {SLOT_TYPES.map((slot, i) => {
           const id = equipped[slot];
           const item = itemPool.find((it) => it.id === id);
