@@ -15,8 +15,6 @@ interface ArmoryProps {
   rusted: boolean;
   onBuy: (itemId: string) => void;
   onEquip: (itemId: string) => void;
-  PURPLE: string;
-  MAGENTA: string;
 }
 
 export function Armory({
@@ -27,8 +25,6 @@ export function Armory({
   rusted,
   onBuy,
   onEquip,
-  PURPLE,
-  MAGENTA,
 }: ArmoryProps) {
   const locked = penaltyActive;
 
@@ -52,13 +48,13 @@ export function Armory({
                     <div className="mt-1 text-xs text-white/55">{item.desc}</div>
                     <div className="mt-2 flex flex-wrap gap-2 text-[11px]">
                       <span className="rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-white/65">{item.slot}</span>
-                      <span className="rounded-lg border border-white/10 bg-black/40 px-2 py-1" style={{ color: item.rarity === "Rare" ? MAGENTA : PURPLE }}>{item.rarity}</span>
+                      <span className={["rounded-lg border border-white/10 bg-black/40 px-2 py-1", item.rarity === "Rare" ? "text-[var(--color-magenta)]" : "text-[var(--color-purple)]"].join(" ")}>{item.rarity}</span>
                     </div>
                   </div>
                   <div className="text-right">
                     <div className="text-xs text-white/45">Cost</div>
                     <div className="flex items-center gap-1">
-                      <Coins size={11} color="#f59e0b" />
+                      <Coins size={11} className="text-[var(--color-gold)]" />
                       <span className="text-sm font-semibold text-white">{item.cost}</span>
                     </div>
                   </div>
@@ -66,15 +62,13 @@ export function Armory({
                 <div className="mt-4 flex flex-wrap gap-2">
                   {!owned ? (
                     <button disabled={locked || gold < item.cost} onClick={() => onBuy(item.id)}
-                      className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold hover:bg-white/10 disabled:opacity-40 neon-button"
-                      style={{ color: PURPLE }}>Buy</button>
+                      className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold hover:bg-white/10 disabled:opacity-40 neon-button text-[var(--color-purple)]">Buy</button>
                   ) : (
                     <span className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white/75">Owned</span>
                   )}
                   {owned && (
                     <button disabled={locked || isEquipped} onClick={() => onEquip(item.id)}
-                      className="rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-sm hover:bg-white/5 disabled:opacity-40"
-                      style={{ color: isEquipped ? "rgba(255,255,255,0.55)" : MAGENTA }}>
+                      className={["rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-sm hover:bg-white/5 disabled:opacity-40", isEquipped ? "text-white/55" : "text-[var(--color-magenta)]"].join(" ")}>
                       {isEquipped ? "Equipped" : "Equip"}
                     </button>
                   )}

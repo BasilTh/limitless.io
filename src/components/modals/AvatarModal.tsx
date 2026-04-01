@@ -10,7 +10,6 @@ interface AvatarModalProps {
   visible: boolean;
   avatarInput: string;
   sigilChoice: AvatarSigil;
-  PURPLE: string;
   onAvatarInputChange: (v: string) => void;
   onSigilChange: (s: AvatarSigil) => void;
   onConfirm: () => void;
@@ -20,7 +19,6 @@ export function AvatarModal({
   visible,
   avatarInput,
   sigilChoice,
-  PURPLE,
   onAvatarInputChange,
   onSigilChange,
   onConfirm,
@@ -64,8 +62,7 @@ export function AvatarModal({
               <button
                 disabled={!avatarInput.trim()}
                 onClick={onConfirm}
-                className="mt-4 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold hover:bg-white/10 disabled:opacity-40 neon-button"
-                style={{ color: PURPLE }}
+                className="mt-4 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold hover:bg-white/10 disabled:opacity-40 neon-button text-[var(--color-purple)]"
               >Confirm Identity</button>
             </div>
           </motion.div>

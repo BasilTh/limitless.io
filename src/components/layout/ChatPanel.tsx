@@ -13,7 +13,6 @@ interface ChatPanelProps {
   chatEndRef: React.RefObject<HTMLDivElement | null>;
   onChatInputChange: (v: string) => void;
   onSubmit: (e: React.FormEvent) => void;
-  PURPLE: string;
 }
 
 export function ChatPanel({
@@ -26,13 +25,12 @@ export function ChatPanel({
   chatEndRef,
   onChatInputChange,
   onSubmit,
-  PURPLE,
 }: ChatPanelProps) {
   return (
     <aside className="hud-right">
       <div className="flex items-center gap-2 px-4 py-3" style={{ borderBottom: "1px solid rgba(242,242,242,0.08)" }}>
-        <Terminal size={13} color={PURPLE} />
-        <span className="text-[11px] font-bold tracking-[0.2em]" style={{ color: PURPLE }}>THE SYSTEM</span>
+        <Terminal size={13} className="text-[var(--color-purple)]" />
+        <span className="text-[11px] font-bold tracking-[0.2em] text-[var(--color-purple)]">THE SYSTEM</span>
       </div>
       <div className="flex-1 overflow-y-auto p-3">
         <div className="flex flex-col gap-2">
@@ -66,8 +64,7 @@ export function ChatPanel({
             className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-xs text-white placeholder:text-white/30 focus-visible:ring-1 focus-visible:ring-purple-500/60 focus:border-white/20"
           />
           <button type="submit" disabled={locked}
-            className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-bold hover:bg-white/10 disabled:opacity-40 neon-button"
-            style={{ color: PURPLE }}
+            className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-bold hover:bg-white/10 disabled:opacity-40 neon-button text-[var(--color-purple)]"
           >→</button>
         </form>
       </div>

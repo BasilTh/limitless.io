@@ -5,10 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface RankUpToastProps {
   rankNotice: string | null;
-  PURPLE: string;
 }
 
-export function RankUpToast({ rankNotice, PURPLE }: RankUpToastProps) {
+export function RankUpToast({ rankNotice }: RankUpToastProps) {
   return (
     <AnimatePresence>
       {rankNotice && (
@@ -27,7 +26,8 @@ export function RankUpToast({ rankNotice, PURPLE }: RankUpToastProps) {
           <div className="absolute top-0 left-0 right-0 h-px"
             style={{ background: "linear-gradient(90deg, transparent, rgba(168,85,247,0.80), transparent)" }} />
           <div className="text-[10px] font-bold tracking-[0.28em] text-white/50">— RANK ADVANCEMENT —</div>
-          <div className="mt-1.5 text-2xl font-black tracking-tight" style={{ color: PURPLE, textShadow: "0 0 20px rgba(168,85,247,0.70)" }}>
+          <div className="mt-1.5 text-2xl font-black tracking-tight text-[var(--color-purple)]"
+            style={{ textShadow: "0 0 20px rgba(168,85,247,0.70)" }}>
             {rankNotice}-RANK UNLOCKED
           </div>
         </motion.div>

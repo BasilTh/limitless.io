@@ -12,11 +12,9 @@ interface CharacterScreenProps {
   ownedIds: string[];
   equipped: Partial<Record<string, string>>;
   rusted: boolean;
-  PURPLE: string;
-  MAGENTA: string;
 }
 
-export function CharacterScreen({ ownedIds, equipped, rusted, PURPLE, MAGENTA }: CharacterScreenProps) {
+export function CharacterScreen({ ownedIds, equipped, rusted }: CharacterScreenProps) {
   const ownedItems = ITEM_POOL.filter((i) => ownedIds.includes(i.id));
 
   return (
@@ -54,7 +52,7 @@ export function CharacterScreen({ ownedIds, equipped, rusted, PURPLE, MAGENTA }:
                   <div className={["rounded-xl border border-white/10 bg-black/45 p-3", rusted ? "item-rusted" : rarityToGlowClass(it.rarity)].join(" ")}>
                     <div className="text-sm text-white">{it.name}</div>
                     <div className="mt-1 text-xs text-white/55">
-                      {it.slot} · <span style={{ color: it.rarity === "Rare" ? MAGENTA : PURPLE }}>{it.rarity}</span>
+                      {it.slot} · <span className={it.rarity === "Rare" ? "text-[var(--color-magenta)]" : "text-[var(--color-purple)]"}>{it.rarity}</span>
                     </div>
                   </div>
                 </motion.div>

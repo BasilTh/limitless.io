@@ -7,6 +7,10 @@ import { InfoCard } from "@/components/ui/InfoCard";
 import { fadeUp } from "@/lib/game/helpers";
 import type { UserProfile, JobPath } from "@/lib/game/types";
 
+const PURPLE  = "#a855f7";
+const MAGENTA = "#d946ef";
+const RED     = "#ef4444";
+
 interface SystemStatusProps {
   profile: UserProfile | undefined;
   failureDays: number;
@@ -16,9 +20,6 @@ interface SystemStatusProps {
   decayActive: boolean;
   profileReady: boolean;
   onLogout: () => void;
-  RED: string;
-  PURPLE: string;
-  MAGENTA: string;
 }
 
 export function SystemStatus({
@@ -30,9 +31,6 @@ export function SystemStatus({
   decayActive,
   profileReady,
   onLogout,
-  RED,
-  PURPLE,
-  MAGENTA,
 }: SystemStatusProps) {
   const locked = penaltyActive;
 
@@ -76,12 +74,12 @@ export function SystemStatus({
             )},
             { title: "Corruption State", accent: RED, content: (
               <>
-                <div className="flex items-center gap-2 text-sm" style={{ color: locked ? RED : "rgba(255,255,255,0.75)" }}>
+                <div className={["flex items-center gap-2 text-sm", locked ? "text-[var(--color-red)]" : "text-white/75"].join(" ")}>
                   {locked && <Skull size={14} />}
                   {locked ? "ACTIVE (UI LOCKED)" : "Inactive"}
                 </div>
                 <div className="mt-2 text-xs text-white/45">
-                  Failure streak: <span style={{ color: failureDays >= 5 ? RED : "rgba(255,255,255,0.65)" }}>{failureDays}</span> / 5
+                  Failure streak: <span className={failureDays >= 5 ? "text-[var(--color-red)]" : "text-white/65"}>{failureDays}</span> / 5
                 </div>
               </>
             )},
@@ -122,7 +120,7 @@ export function SystemStatus({
         <div className="rounded-2xl border border-white/10 bg-black/40 p-5">
           <div className="mb-2 text-xs tracking-widest text-white/45">INITIALIZATION IN PROGRESS</div>
           <div className="text-sm text-white/65">
-            Complete the chat interview in <span style={{ color: PURPLE }}>The System</span> panel on the right to unlock quests. The AI will ask for your age, occupation, and 3 focus areas.
+            Complete the chat interview in <span className="text-[var(--color-purple)]">The System</span> panel on the right to unlock quests. The AI will ask for your age, occupation, and 3 focus areas.
           </div>
         </div>
       </motion.div>

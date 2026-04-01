@@ -233,8 +233,7 @@ export default function Page() {
     setSave((s) => { if (!s.inventory.ownedIds.includes(itemId)) return s; return { ...s, inventory: { ...s.inventory, equipped: { ...s.inventory.equipped, [item.slot]: itemId } } }; });
   }
 
-  // ── Colors & flags ────────────────────────────────────────────────────────
-  const PURPLE = "#a855f7"; const MAGENTA = "#d946ef"; const RED = "#ef4444";
+  // ── Glow classes & flags ──────────────────────────────────────────────────
   const HUD_GLOW = "shadow-[0_0_20px_rgba(168,85,247,0.55)]";
   const HUD_GLOW_SOFT = "shadow-[0_0_16px_rgba(168,85,247,0.35)]";
   const locked = save.penaltyActive;
@@ -248,33 +247,33 @@ export default function Page() {
         onAccept={() => { setSave((s) => ({ ...s, profile: { accepted: true, avatarName: "", avatarSigil: "blade", age: "", occupation: "", focusAreas: [], category: "generic" } })); systemSay("SYSTEM: CONTRACT ACCEPTED."); }}
         onDecline={() => { setSave((s) => ({ ...s, profile: { accepted: false, avatarName: "", avatarSigil: "blade", age: "", occupation: "", focusAreas: [], category: "generic" } })); systemSay("SYSTEM: CONTRACT DECLINED."); }}
       />
-      <AvatarModal visible={showAvatar} avatarInput={avatarInput} sigilChoice={sigilChoice} PURPLE={PURPLE}
+      <AvatarModal visible={showAvatar} avatarInput={avatarInput} sigilChoice={sigilChoice}
         onAvatarInputChange={setAvatarInput} onSigilChange={setSigilChoice}
         onConfirm={() => { const name = avatarInput.trim(); if (!name) return; setSave((s) => ({ ...s, profile: { ...ensureProfile(s.profile), avatarName: name, avatarSigil: sigilChoice } })); setAvatarInput(""); systemSay(`SYSTEM: Identity confirmed. Welcome, ${name}.`); void callAgent(`My hunter name is ${name} and my sigil is ${sigilChoice}.`); }}
       />
-      <JobSelectionModal visible={shouldShowJobSelection} paths={paths} catalystIntro={catalystIntro} occupation={save.profile?.occupation ?? ""} locked={locked} onSelectPath={selectPath} PURPLE={PURPLE} MAGENTA={MAGENTA} HUD_GLOW={HUD_GLOW} HUD_GLOW_SOFT={HUD_GLOW_SOFT} />
-      <CorruptionLockdown visible={save.penaltyActive} penaltyQuest={save.penaltyQuest} failureDays={save.failureDays} decayActive={save.decayActive} wardenMsg={wardenMsg} onComplete={completePenaltyQuest} RED={RED} />
-      <RankUpToast rankNotice={rankNotice} PURPLE={PURPLE} />
-      <InitCinematic visible={showInitScreen} selectedArchetype={selectedArchetype} lastDayKey={save.lastDayKey} onSelectArchetype={setSelectedArchetype} onDismiss={dismissInitScreen} PURPLE={PURPLE} />
+      <JobSelectionModal visible={shouldShowJobSelection} paths={paths} catalystIntro={catalystIntro} occupation={save.profile?.occupation ?? ""} locked={locked} onSelectPath={selectPath} HUD_GLOW={HUD_GLOW} HUD_GLOW_SOFT={HUD_GLOW_SOFT} />
+      <CorruptionLockdown visible={save.penaltyActive} penaltyQuest={save.penaltyQuest} failureDays={save.failureDays} decayActive={save.decayActive} wardenMsg={wardenMsg} onComplete={completePenaltyQuest} />
+      <RankUpToast rankNotice={rankNotice} />
+      <InitCinematic visible={showInitScreen} selectedArchetype={selectedArchetype} lastDayKey={save.lastDayKey} onSelectArchetype={setSelectedArchetype} onDismiss={dismissInitScreen} />
 
       {!showInitScreen && (
         <>
-          <Navbar xp={save.xp} gold={save.gold} level={save.level} avatarName={save.profile?.avatarName} PURPLE={PURPLE} MAGENTA={MAGENTA} />
-          <Sidebar activeSection={activeSection} profileReady={profileReady} locked={locked} onNavigate={scrollToSection} PURPLE={PURPLE} />
-          <ChatPanel chatLog={chatLog} chatInput={chatInput} aiThinking={aiThinking} locked={locked} profileReady={profileReady} lastSystemMsgId={lastSystemMsgId} chatEndRef={chatEndRef} onChatInputChange={setChatInput} onSubmit={submitChat} PURPLE={PURPLE} />
+          <Navbar xp={save.xp} gold={save.gold} level={save.level} avatarName={save.profile?.avatarName} />
+          <Sidebar activeSection={activeSection} profileReady={profileReady} locked={locked} onNavigate={scrollToSection} />
+          <ChatPanel chatLog={chatLog} chatInput={chatInput} aiThinking={aiThinking} locked={locked} profileReady={profileReady} lastSystemMsgId={lastSystemMsgId} chatEndRef={chatEndRef} onChatInputChange={setChatInput} onSubmit={submitChat} />
           <main className="hud-main">
             {profileReady ? (
               <>
-                <QuestDashboard quests={save.dailyQuests} questFlavors={questFlavors} lastCompletedId={lastCompletedId} lastDayKey={save.lastDayKey} selectedPath={save.selectedPath} penaltyActive={save.penaltyActive} decayActive={save.decayActive} greatQuest={save.greatQuest} onToggleQuest={toggleQuest} onCompleteGreatQuest={completeGreatQuest} PURPLE={PURPLE} MAGENTA={MAGENTA} RED={RED} />
+                <QuestDashboard quests={save.dailyQuests} questFlavors={questFlavors} lastCompletedId={lastCompletedId} lastDayKey={save.lastDayKey} selectedPath={save.selectedPath} penaltyActive={save.penaltyActive} decayActive={save.decayActive} greatQuest={save.greatQuest} onToggleQuest={toggleQuest} onCompleteGreatQuest={completeGreatQuest} />
                 <div className="mb-12 h-px bg-white/6" />
-                <Armory ownedIds={save.inventory.ownedIds} equipped={save.inventory.equipped} gold={save.gold} penaltyActive={save.penaltyActive} rusted={save.rusted} onBuy={buyItem} onEquip={equipItem} PURPLE={PURPLE} MAGENTA={MAGENTA} />
+                <Armory ownedIds={save.inventory.ownedIds} equipped={save.inventory.equipped} gold={save.gold} penaltyActive={save.penaltyActive} rusted={save.rusted} onBuy={buyItem} onEquip={equipItem} />
                 <div className="mb-12 h-px bg-white/6" />
-                <CharacterScreen ownedIds={save.inventory.ownedIds} equipped={save.inventory.equipped} rusted={save.rusted} PURPLE={PURPLE} MAGENTA={MAGENTA} />
+                <CharacterScreen ownedIds={save.inventory.ownedIds} equipped={save.inventory.equipped} rusted={save.rusted} />
                 <div className="mb-12 h-px bg-white/6" />
-                <SystemStatus profile={save.profile} failureDays={save.failureDays} selectedPath={save.selectedPath} pathUnlocked={save.pathUnlocked} penaltyActive={save.penaltyActive} decayActive={save.decayActive} profileReady={profileReady} onLogout={handleLogout} RED={RED} PURPLE={PURPLE} MAGENTA={MAGENTA} />
+                <SystemStatus profile={save.profile} failureDays={save.failureDays} selectedPath={save.selectedPath} pathUnlocked={save.pathUnlocked} penaltyActive={save.penaltyActive} decayActive={save.decayActive} profileReady={profileReady} onLogout={handleLogout} />
               </>
             ) : (
-              <SystemStatus profile={save.profile} failureDays={save.failureDays} selectedPath={save.selectedPath} pathUnlocked={save.pathUnlocked} penaltyActive={save.penaltyActive} decayActive={save.decayActive} profileReady={profileReady} onLogout={handleLogout} RED={RED} PURPLE={PURPLE} MAGENTA={MAGENTA} />
+              <SystemStatus profile={save.profile} failureDays={save.failureDays} selectedPath={save.selectedPath} pathUnlocked={save.pathUnlocked} penaltyActive={save.penaltyActive} decayActive={save.decayActive} profileReady={profileReady} onLogout={handleLogout} />
             )}
           </main>
         </>

@@ -17,9 +17,6 @@ interface QuestDashboardProps {
   greatQuest: Quest | undefined;
   onToggleQuest: (id: string) => void;
   onCompleteGreatQuest: () => void;
-  PURPLE: string;
-  MAGENTA: string;
-  RED: string;
 }
 
 function rewardForQuest(q: Quest, selectedPath: JobPath | undefined) {
@@ -38,9 +35,6 @@ export function QuestDashboard({
   greatQuest,
   onToggleQuest,
   onCompleteGreatQuest,
-  PURPLE,
-  MAGENTA,
-  RED,
 }: QuestDashboardProps) {
   const locked = penaltyActive;
   const completedCount = quests.filter((q) => q.completed).length;
@@ -66,7 +60,7 @@ export function QuestDashboard({
       <motion.div {...fadeUp(1)} className="mb-6 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
         <motion.div
           className="h-full rounded-full"
-          style={{ background: `linear-gradient(90deg, ${PURPLE}, ${MAGENTA})`, boxShadow: "0 0 8px rgba(168,85,247,0.6)" }}
+          style={{ background: "linear-gradient(90deg, var(--color-purple), var(--color-magenta))", boxShadow: "0 0 8px rgba(168,85,247,0.6)" }}
           animate={{ width: totalCount ? `${(completedCount / totalCount) * 100}%` : "0%" }}
           transition={{ duration: 0.4 }}
         />
@@ -90,22 +84,22 @@ export function QuestDashboard({
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
                     <div className="mb-3 flex items-center gap-2">
-                      <span className="text-[11px] font-bold tracking-widest" style={{ color: MAGENTA }}>★ BOSS GATE</span>
+                      <span className="text-[11px] font-bold tracking-widest text-[var(--color-magenta)]">★ BOSS GATE</span>
                       {mult && mult > 1 && (
-                        <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px]" style={{ color: MAGENTA }}>PATH ×{mult}</span>
+                        <span className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-[var(--color-magenta)]">PATH ×{mult}</span>
                       )}
                     </div>
                     <div className="text-base font-semibold leading-snug text-white">{questFlavors[q.id] ?? q.title}</div>
                     <div className="mt-2 flex items-center gap-3 text-xs text-white/45">
-                      <span className="flex items-center gap-1"><Zap size={10} color={PURPLE} /> +{qxp} XP</span>
-                      <span className="flex items-center gap-1"><Coins size={10} color="#f59e0b" /> +{qgold} G</span>
+                      <span className="flex items-center gap-1"><Zap size={10} className="text-[var(--color-purple)]" /> +{qxp} XP</span>
+                      <span className="flex items-center gap-1"><Coins size={10} className="text-[var(--color-gold)]" /> +{qgold} G</span>
                     </div>
                   </div>
                   <button onClick={() => onToggleQuest(q.id)} disabled={locked}
                     className="shrink-0 rounded-xl border px-4 py-2.5 text-sm font-black tracking-widest transition-all disabled:opacity-40 neon-button"
                     style={{
                       borderColor: q.completed ? "rgba(255,255,255,0.18)" : "rgba(217,70,239,0.50)",
-                      color: q.completed ? "rgba(255,255,255,0.55)" : MAGENTA,
+                      color: q.completed ? "rgba(255,255,255,0.55)" : "var(--color-magenta)",
                       background: q.completed ? "rgba(255,255,255,0.05)" : "rgba(217,70,239,0.10)",
                       boxShadow: q.completed ? "none" : "0 0 22px rgba(217,70,239,0.28)",
                     }}
@@ -135,9 +129,9 @@ export function QuestDashboard({
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <div className="mb-2 flex items-center gap-2">
-                      <span className="text-[11px] font-bold tracking-wider" style={{ color: PURPLE }}>◆ ELITE</span>
+                      <span className="text-[11px] font-bold tracking-wider text-[var(--color-purple)]">◆ ELITE</span>
                       {mult && mult > 1 && (
-                        <span className="rounded border border-white/10 px-1.5 py-0.5 text-[10px]" style={{ color: PURPLE }}>PATH ×{mult}</span>
+                        <span className="rounded border border-white/10 px-1.5 py-0.5 text-[10px] text-[var(--color-purple)]">PATH ×{mult}</span>
                       )}
                     </div>
                     <div className="text-sm text-white">{questFlavors[q.id] ?? q.title}</div>
@@ -150,7 +144,7 @@ export function QuestDashboard({
                   </div>
                 </div>
                 <div className="mt-3 h-0.5 w-full overflow-hidden rounded-full bg-white/10">
-                  <motion.div className="h-full rounded-full" style={{ background: PURPLE }}
+                  <motion.div className="h-full rounded-full bg-[var(--color-purple)]"
                     animate={{ width: q.completed ? "100%" : "0%" }} transition={{ duration: 0.5 }} />
                 </div>
               </button>
@@ -207,13 +201,12 @@ export function QuestDashboard({
           <div className="rounded-2xl border border-red-500/30 bg-red-500/5 p-4">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-semibold" style={{ color: RED }}>SYSTEM DECAY ACTIVE</div>
+                <div className="text-sm font-semibold text-[var(--color-red)]">SYSTEM DECAY ACTIVE</div>
                 <div className="mt-1 text-sm text-white/80">{greatQuest.title}</div>
                 <div className="mt-2 text-xs text-white/50">+{greatQuest.xp} XP · +{greatQuest.gold} G · Restores neon effects</div>
               </div>
               <button disabled={locked} onClick={onCompleteGreatQuest}
-                className="shrink-0 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold hover:bg-white/10 disabled:opacity-40 neon-button"
-                style={{ color: PURPLE }}>Complete</button>
+                className="shrink-0 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold hover:bg-white/10 disabled:opacity-40 neon-button text-[var(--color-purple)]">Complete</button>
             </div>
           </div>
         </motion.div>

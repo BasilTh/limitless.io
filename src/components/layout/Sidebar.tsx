@@ -9,10 +9,9 @@ interface SidebarProps {
   profileReady: boolean;
   locked: boolean;
   onNavigate: (id: string) => void;
-  PURPLE: string;
 }
 
-export function Sidebar({ activeSection, profileReady, locked, onNavigate, PURPLE }: SidebarProps) {
+export function Sidebar({ activeSection, profileReady, locked, onNavigate }: SidebarProps) {
   return (
     <aside className="hud-sidebar">
       {NAV_ITEMS.map(({ id, Icon, label }) => {
@@ -26,7 +25,7 @@ export function Sidebar({ activeSection, profileReady, locked, onNavigate, PURPL
             disabled={isDisabled}
             className={["hud-sidebar-btn", activeSection === id ? "active" : "", isDisabled ? "opacity-35" : ""].join(" ")}
           >
-            <Icon size={18} color={activeSection === id ? PURPLE : "rgba(255,255,255,0.4)"} />
+            <Icon size={18} className={activeSection === id ? "text-[var(--color-purple)]" : "text-white/40"} />
           </button>
         );
       })}
