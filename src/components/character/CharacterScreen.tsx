@@ -6,30 +6,57 @@ import { Sword, Shield, Gem } from "lucide-react";
 import { ITEM_POOL, SLOT_TYPES } from "@/lib/game/constants";
 import { rarityToGlowClass, fadeUp } from "@/lib/game/helpers";
 import type { Item } from "@/lib/game/types";
-import { InfoCard } from "@/components/ui/InfoCard";
+import { Avatar } from "@/app/character/Avatar";
+import { AvatarOverlays } from "@/app/character/AvatarOverlays";
 
-interface CharacterScreenProps {
+export interface CharacterScreenProps {
+  equipped: Partial<Record<"Weapon" | "Armor" | "Trinket", string>>;
   ownedIds: string[];
-  equipped: Partial<Record<string, string>>;
   rusted: boolean;
+  itemPool?: Array<{
+    id: string;
+    name: string;
+    slot: "Weapon" | "Armor" | "Trinket";
+    rarity: "Common" | "Rare" | "Epic" | "Legendary";
+    desc: string;
+    cost: number;
+  }>;
 }
 
-export function CharacterScreen({ ownedIds, equipped, rusted }: CharacterScreenProps) {
-  const ownedItems = ITEM_POOL.filter((i) => ownedIds.includes(i.id));
+export function CharacterScreen({ ownedIds, equipped, rusted, itemPool = ITEM_POOL }: CharacterScreenProps) {
+  const ownedItems = itemPool.filter((i) => ownedIds.includes(i.id));
+
+  // Build itemPool shape expected by AvatarOverlays
+  const overlayItemPool = itemPool.map((i) => ({
+    id: i.id,
+    slot: i.slot,
+    rarity: i.rarity,
+  }));
 
   return (
     <section id="character" className="mb-24">
+      {/* Section header */}
       <motion.div {...fadeUp(0)} className="mb-6">
         <div className="text-[10px] font-bold tracking-[0.22em] mb-1.5 text-[var(--color-blue)]/75">// HUNTER PROFILE</div>
         <div className="text-2xl font-black tracking-tight text-white" style={{ textShadow: "0 0 30px rgba(68,94,242,0.20)" }}>CHARACTER</div>
         <div className="mt-1 text-sm text-white/45">Your loadout reflects your discipline.</div>
       </motion.div>
+
+      {/* Avatar panel — centrepiece compositing Avatar + AvatarOverlays */}
+      <motion.div {...fadeUp(1)} className="mb-6 flex justify-center">
+        <div className="relative">
+          <Avatar equipped={equipped} rusted={rusted} />
+          <AvatarOverlays equipped={equipped} rusted={rusted} itemPool={overlayItemPool} />
+        </div>
+      </motion.div>
+
+      {/* Equipment slots grid — 3 cols */}
       <div className="grid gap-4 md:grid-cols-3 mb-4">
         {SLOT_TYPES.map((slot, i) => {
           const id = equipped[slot];
-          const item = ITEM_POOL.find((it) => it.id === id);
+          const item = itemPool.find((it) => it.id === id);
           return (
-            <motion.div key={slot} {...fadeUp(i + 1)}>
+            <motion.div key={slot} {...fadeUp(i + 2)}>
               <div className={["rounded-2xl border border-white/10 bg-black/45 p-4", item ? (rusted ? "item-rusted" : rarityToGlowClass(item.rarity)) : ""].join(" ")}>
                 <div className="mb-3 flex items-center gap-1.5 text-xs text-white/45">
                   {slot === "Weapon" ? <Sword size={12} /> : slot === "Armor" ? <Shield size={12} /> : <Gem size={12} />}
@@ -42,13 +69,15 @@ export function CharacterScreen({ ownedIds, equipped, rusted }: CharacterScreenP
           );
         })}
       </div>
-      <motion.div {...fadeUp(4)}>
+
+      {/* Owned items panel */}
+      <motion.div {...fadeUp(6)}>
         <div className="rounded-2xl border border-white/10 bg-black/50 p-4">
           <div className="mb-3 text-sm text-white/75">Owned Items ({ownedItems.length})</div>
           {ownedItems.length ? (
             <div className="grid gap-2 md:grid-cols-2">
               {ownedItems.map((it: Item, i: number) => (
-                <motion.div key={it.id} {...fadeUp(i + 5)}>
+                <motion.div key={it.id} {...fadeUp(i + 7)}>
                   <div className={["rounded-xl border border-white/10 bg-black/45 p-3", rusted ? "item-rusted" : rarityToGlowClass(it.rarity)].join(" ")}>
                     <div className="text-sm text-white">{it.name}</div>
                     <div className="mt-1 text-xs text-white/55">
