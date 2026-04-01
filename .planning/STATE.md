@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-visual-avatar-system plan 04-03 (Character screen redesign with equippedAppearance state)
-last_updated: "2026-04-01T22:48:12.420Z"
+stopped_at: Completed 04-visual-avatar-system plan 04-04 (Cinematic onboarding overhaul + AwakeningScreen)
+last_updated: "2026-04-01T22:58:45.549Z"
 last_activity: 2026-04-01
 progress:
   total_phases: 7
-  completed_phases: 3
-  total_plans: 20
+  completed_phases: 1
+  total_plans: 14
   completed_plans: 11
   percent: 0
 ---
@@ -26,8 +26,8 @@ See: .planning/PROJECT.md (updated 2026-03-31)
 ## Current Position
 
 Phase: 04 (visual-avatar-system) — EXECUTING
-Plan: 3 of 5
-Status: Executing Phase 04 — Wave 4 next
+Plan: 4 of 5
+Status: Ready to execute
 Last activity: 2026-04-01
 
 Progress: [█░░░░░░░░░] 0%
@@ -61,6 +61,7 @@ Progress: [█░░░░░░░░░] 0%
 | Phase 04-visual-avatar-system P01 | 5 | 2 tasks | 2 files |
 | Phase 04-visual-avatar-system P02 | 3 | 2 tasks | 2 files |
 | Phase 04-visual-avatar-system P03 | 15 | 3 tasks | 2 files |
+| Phase 04-visual-avatar-system P04 | 5 | 4 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -89,6 +90,9 @@ Recent decisions affecting current work:
 - [Phase 04-visual-avatar-system]: getHighestRarity walks ORDER array deterministically — Legendary wins over lower rarities in mixed loadouts
 - [Phase 04-visual-avatar-system]: AppearanceKey type defined as union (base|face|outfit|weapon|trinket) — matches expected plan 04-04 Awakening slot vocabulary
 - [Phase 04-visual-avatar-system]: onAppearanceChange optional callback prop surfaces equippedAppearance to parent without requiring prop drilling through page.tsx
+- [Phase 04-visual-avatar-system]: Full-screen fixed inset-0 gate pattern for all onboarding modals — ensures dashboard never visible during onboarding
+- [Phase 04-visual-avatar-system]: awakeningDone optional boolean in UserProfile — backward-compatible with existing saves, false by default means existing users see Awakening step once
+- [Phase 04-visual-avatar-system]: Dashboard gated with !showInitScreen && introStage === done — dual condition prevents any dashboard bleed-through during 4-step onboarding
 
 ### Pending Todos
 
@@ -100,6 +104,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-01T22:48:12.415Z
-Stopped at: Completed 04-visual-avatar-system plan 04-03 (Character screen redesign with equippedAppearance state)
+Last session: 2026-04-01T22:58:45.544Z
+Stopped at: Completed 04-visual-avatar-system plan 04-04 (Cinematic onboarding overhaul + AwakeningScreen)
 Resume file: None

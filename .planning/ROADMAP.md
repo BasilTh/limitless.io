@@ -78,7 +78,7 @@ Plans:
 - [x] 04-01: Avatar base — design and implement SVG/CSS 2D character silhouette with slot attachment points
 - [x] 04-02: Item overlays — create weapon/armor/trinket visual layers, rarity glow system on avatar
 - [x] 04-03: Character screen redesign — integrate avatar into an expanded character layout, equippedAppearance state
-- [ ] 04-04: Onboarding overhaul — cinematic contract, identity selection, Awakening screen, dashboard gate
+- [x] 04-04: Onboarding overhaul — cinematic contract, identity selection, Awakening screen, dashboard gate
 - [ ] 04-05: Component aesthetics — NeonButton, quest card gradient borders, terminal chat input, radial glows
 
 ### Phase 5: Enhanced Game Mechanics
@@ -132,7 +132,7 @@ Plans:
 | 1. AI Experience Fix | 3/3 | Complete   | 2026-03-31 |
 | 2. Auth & Cloud Database | 3/3 | Complete   | 2026-04-01 |
 | 3. Code Architecture | 2/2 | Complete   | 2026-04-01 |
-| 4. Visual Avatar System | 3/5 | In Progress | - |
+| 4. Visual Avatar System | 4/5 | In Progress|  |
 | 5. Enhanced Game Mechanics | 0/2 | Not started | - |
 | 6. Job Path Evolution | 0/3 | Not started | - |
 | 7. Mobile & Portfolio Polish | 0/2 | Not started | - |
