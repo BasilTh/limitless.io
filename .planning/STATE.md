@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-visual-avatar-system plan 04-04 (Cinematic onboarding overhaul + AwakeningScreen)
-last_updated: "2026-04-01T22:58:45.549Z"
+stopped_at: Completed 04-visual-avatar-system plan 04-05 (Premium aesthetic layer — NeonButton, quest card borders, terminal chat input, radial glows)
+last_updated: "2026-04-01T23:14:18.658Z"
 last_activity: 2026-04-01
 progress:
   total_phases: 7
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 14
-  completed_plans: 11
+  completed_plans: 12
   percent: 0
 ---
 
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-03-31)
 ## Current Position
 
 Phase: 04 (visual-avatar-system) — EXECUTING
-Plan: 4 of 5
+Plan: 5 of 5
 Status: Ready to execute
 Last activity: 2026-04-01
 
@@ -62,6 +62,7 @@ Progress: [█░░░░░░░░░] 0%
 | Phase 04-visual-avatar-system P02 | 3 | 2 tasks | 2 files |
 | Phase 04-visual-avatar-system P03 | 15 | 3 tasks | 2 files |
 | Phase 04-visual-avatar-system P04 | 5 | 4 tasks | 5 files |
+| Phase 04-visual-avatar-system P05 | 12 | 4 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -93,6 +94,9 @@ Recent decisions affecting current work:
 - [Phase 04-visual-avatar-system]: Full-screen fixed inset-0 gate pattern for all onboarding modals — ensures dashboard never visible during onboarding
 - [Phase 04-visual-avatar-system]: awakeningDone optional boolean in UserProfile — backward-compatible with existing saves, false by default means existing users see Awakening step once
 - [Phase 04-visual-avatar-system]: Dashboard gated with !showInitScreen && introStage === done — dual condition prevents any dashboard bleed-through during 4-step onboarding
+- [Phase 04-visual-avatar-system]: Chat input terminal aesthetic applied to ChatPanel.tsx where chat input lives, not SystemStatus.tsx
+- [Phase 04-visual-avatar-system]: NeonButton uses border-2 + hover:shadow-[0_0_40px] for glow — no custom CSS required
+- [Phase 04-visual-avatar-system]: AvatarModal SIGIL_TYPES readonly cast fixed via 'as unknown as AvatarSigil[]' double-cast pattern
 
 ### Pending Todos
 
@@ -104,6 +108,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-01T22:58:45.544Z
-Stopped at: Completed 04-visual-avatar-system plan 04-04 (Cinematic onboarding overhaul + AwakeningScreen)
+Last session: 2026-04-01T23:14:18.653Z
+Stopped at: Completed 04-visual-avatar-system plan 04-05 (Premium aesthetic layer — NeonButton, quest card borders, terminal chat input, radial glows)
 Resume file: None

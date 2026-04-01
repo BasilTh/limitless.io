@@ -79,7 +79,7 @@ Plans:
 - [x] 04-02: Item overlays — create weapon/armor/trinket visual layers, rarity glow system on avatar
 - [x] 04-03: Character screen redesign — integrate avatar into an expanded character layout, equippedAppearance state
 - [x] 04-04: Onboarding overhaul — cinematic contract, identity selection, Awakening screen, dashboard gate
-- [ ] 04-05: Component aesthetics — NeonButton, quest card gradient borders, terminal chat input, radial glows
+- [x] 04-05: Component aesthetics — NeonButton, quest card gradient borders, terminal chat input, radial glows
 
 ### Phase 5: Enhanced Game Mechanics
 **Goal**: Move the penalty and decay system from client-side localStorage to server-enforced logic
