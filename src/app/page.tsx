@@ -17,6 +17,7 @@ import { CorruptionLockdown } from "@/components/modals/CorruptionLockdown";
 import { RankUpToast }        from "@/components/modals/RankUpToast";
 import { InitCinematic }      from "@/components/modals/InitCinematic";
 import { AwakeningScreen }    from "@/components/modals/AwakeningScreen";
+import { SystemInterviewScreen } from "@/components/modals/SystemInterviewScreen";
 import { Navbar }             from "@/components/layout/Navbar";
 import { Sidebar }            from "@/components/layout/Sidebar";
 import { ChatPanel }          from "@/components/layout/ChatPanel";
@@ -254,10 +255,20 @@ export default function Page() {
       />
       <AwakeningScreen
         visible={introStage === "awakening"}
-        onComplete={(_appearance) => {
-          setSave((s) => ({ ...s, profile: { ...ensureProfile(s.profile), awakeningDone: true } }));
+        onComplete={(appearance) => {
+          setSave((s) => ({ ...s, profile: { ...ensureProfile(s.profile), awakeningDone: true, appearance } }));
           systemSay("SYSTEM: Initialization complete. Welcome, Hunter.");
         }}
+      />
+      <SystemInterviewScreen
+        visible={introStage === "interview"}
+        chatLog={chatLog}
+        chatInput={chatInput}
+        aiThinking={aiThinking}
+        lastSystemMsgId={lastSystemMsgId}
+        chatEndRef={chatEndRef}
+        onChatInputChange={setChatInput}
+        onSubmit={submitChat}
       />
       <JobSelectionModal visible={shouldShowJobSelection} paths={paths} catalystIntro={catalystIntro} occupation={save.profile?.occupation ?? ""} locked={locked} onSelectPath={selectPath} HUD_GLOW={HUD_GLOW} HUD_GLOW_SOFT={HUD_GLOW_SOFT} />
       <CorruptionLockdown visible={save.penaltyActive} penaltyQuest={save.penaltyQuest} failureDays={save.failureDays} decayActive={save.decayActive} wardenMsg={wardenMsg} onComplete={completePenaltyQuest} />
