@@ -13,6 +13,11 @@ export type UserProfile = {
   focusAreas: FocusArea[];
   category: "interior_design" | "developer" | "student" | "generic";
   awakeningDone?: boolean;
+  appearance?: {
+    base: string;
+    face: string;
+    outfit: string;
+  };
 };
 
 export type QuestTag =

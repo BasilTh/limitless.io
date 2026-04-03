@@ -23,11 +23,13 @@ export interface CharacterScreenProps {
     desc: string;
     cost: number;
   }>;
+  /** Persisted appearance from save.profile.appearance — passed to Avatar for visual rendering */
+  appearance?: { base: string; face: string; outfit: string };
   /** Called whenever the internal equippedAppearance state changes — used by The Awakening screen (plan 04-04) */
   onAppearanceChange?: (appearance: Record<AppearanceKey, string>) => void;
 }
 
-export function CharacterScreen({ ownedIds, equipped, rusted, itemPool = ITEM_POOL, onAppearanceChange }: CharacterScreenProps) {
+export function CharacterScreen({ ownedIds, equipped, rusted, itemPool = ITEM_POOL, appearance, onAppearanceChange }: CharacterScreenProps) {
   const [equippedAppearance, setEquippedAppearance] = useState<Record<AppearanceKey, string>>({
     base: "default",
     face: "default",
@@ -69,7 +71,7 @@ export function CharacterScreen({ ownedIds, equipped, rusted, itemPool = ITEM_PO
       {/* Avatar panel — centrepiece compositing Avatar + AvatarOverlays */}
       <motion.div {...fadeUp(1)} className="mb-6 flex justify-center">
         <div className="relative">
-          <Avatar equipped={equipped} rusted={rusted} />
+          <Avatar equipped={equipped} rusted={rusted} appearance={appearance} />
           <AvatarOverlays equipped={equipped} rusted={rusted} itemPool={overlayItemPool} />
         </div>
       </motion.div>

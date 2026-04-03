@@ -10,6 +10,11 @@ export type AvatarEquipped = Partial<Record<"Weapon" | "Armor" | "Trinket", stri
 export interface AvatarProps {
   equipped: AvatarEquipped;
   rusted: boolean;
+  appearance?: {
+    base: string;
+    face: string;
+    outfit: string;
+  };
 }
 
 // ── Slot anchor component ──────────────────────────────────────────────────────
@@ -30,7 +35,30 @@ export function AvatarSlotAnchor({ slot }: AvatarSlotAnchorProps) {
 
 // ── Avatar component ───────────────────────────────────────────────────────────
 
-export function Avatar({ equipped: _equipped, rusted }: AvatarProps) {
+export function Avatar({ equipped: _equipped, rusted, appearance }: AvatarProps) {
+  const base = appearance?.base ?? "default";
+  const face = appearance?.face ?? "default";
+  const outfit = appearance?.outfit ?? "default";
+
+  // ── Base variant: torso and limb dimensions ──────────────────────────────────
+  // Torso: default x=55 width=70; slim x=61 width=58; heavy x=48 width=84
+  const torsoX = base === "slim" ? 61 : base === "heavy" ? 48 : 55;
+  const torsoWidth = base === "slim" ? 58 : base === "heavy" ? 84 : 70;
+  const limbWidth = base === "slim" ? 17 : base === "heavy" ? 28 : 22;
+
+  // ── Face variant: head radius ────────────────────────────────────────────────
+  const headR = face === "round" ? 26 : 22;
+
+  // ── Outfit variant: torso fill/stroke overrides ──────────────────────────────
+  const torsoFill =
+    outfit === "armor"
+      ? "rgba(168,85,247,0.28)"
+      : "rgba(168, 85, 247, 0.18)";
+  const torsoStroke =
+    outfit === "robe"
+      ? "rgba(68,94,242,0.6)"
+      : "rgba(168, 85, 247, 0.45)";
+
   return (
     <div className={rusted ? "avatar-rusted" : "avatar-base"}>
       {/* SVG silhouette — 180×300 viewBox, stylized humanoid */}
@@ -46,11 +74,19 @@ export function Avatar({ equipped: _equipped, rusted }: AvatarProps) {
         <circle
           cx="90"
           cy="38"
-          r="22"
+          r={headR}
           fill="rgba(168, 85, 247, 0.22)"
           stroke="rgba(168, 85, 247, 0.50)"
           strokeWidth="1.5"
         />
+
+        {/* ── Face: angular eye lines (angular variant only) ── */}
+        {face === "angular" && (
+          <>
+            <line x1="80" y1="36" x2="87" y2="36" stroke="rgba(168,85,247,0.8)" strokeWidth="1.5" strokeLinecap="round" />
+            <line x1="93" y1="36" x2="100" y2="36" stroke="rgba(168,85,247,0.8)" strokeWidth="1.5" strokeLinecap="round" />
+          </>
+        )}
 
         {/* ── Neck ── */}
         <rect
@@ -66,21 +102,29 @@ export function Avatar({ equipped: _equipped, rusted }: AvatarProps) {
 
         {/* ── Torso (Armor zone) ── */}
         <rect
-          x="55"
+          x={torsoX}
           y="72"
-          width="70"
+          width={torsoWidth}
           height="80"
           rx="10"
-          fill="rgba(168, 85, 247, 0.18)"
-          stroke="rgba(168, 85, 247, 0.45)"
+          fill={torsoFill}
+          stroke={torsoStroke}
           strokeWidth="1.5"
         />
+
+        {/* ── Outfit: armor shoulder pads ── */}
+        {outfit === "armor" && (
+          <>
+            <rect x="42" y="68" width="24" height="12" rx="4" fill="rgba(168,85,247,0.30)" stroke="rgba(168,85,247,0.60)" strokeWidth="1" />
+            <rect x="114" y="68" width="24" height="12" rx="4" fill="rgba(168,85,247,0.30)" stroke="rgba(168,85,247,0.60)" strokeWidth="1" />
+          </>
+        )}
 
         {/* ── Left arm ── */}
         <rect
           x="30"
           y="74"
-          width="22"
+          width={limbWidth}
           height="66"
           rx="8"
           transform="rotate(-5 41 107)"
@@ -93,7 +137,7 @@ export function Avatar({ equipped: _equipped, rusted }: AvatarProps) {
         <rect
           x="128"
           y="74"
-          width="22"
+          width={limbWidth}
           height="66"
           rx="8"
           transform="rotate(5 139 107)"
@@ -125,6 +169,20 @@ export function Avatar({ equipped: _equipped, rusted }: AvatarProps) {
           stroke="rgba(168, 85, 247, 0.40)"
           strokeWidth="1.5"
         />
+
+        {/* ── Outfit: robe skirt ── */}
+        {outfit === "robe" && (
+          <rect
+            x="58"
+            y="148"
+            width="64"
+            height="50"
+            rx="20"
+            fill="rgba(68,94,242,0.10)"
+            stroke="rgba(68,94,242,0.35)"
+            strokeWidth="1.5"
+          />
+        )}
       </svg>
 
       {/* ── Slot anchor points (positioned absolutely over the SVG) ── */}

@@ -74,7 +74,7 @@ export function QuestDashboard({
         return (
           <motion.div key={q.id} {...fadeUp(i + 2)} className="mb-4">
             {/* Outer wrapper with gradient glow */}
-            <div className="relative w-full overflow-hidden rounded-2xl p-[1px] group cursor-pointer transition-transform duration-300 hover:-translate-y-1">
+            <div className="relative w-full overflow-hidden rounded-2xl p-[1px] group cursor-pointer transition-transform duration-300 hover:-translate-y-2">
               {/* Animated glow layer */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#a855f7] to-[#d946ef] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
               {/* Inner card */}
@@ -125,7 +125,7 @@ export function QuestDashboard({
         return (
           <motion.div key={q.id} {...fadeUp(bossQuests.length + i + 2)} className="mb-3">
             {/* Outer wrapper with gradient glow */}
-            <div className="relative w-full overflow-hidden rounded-2xl p-[1px] group cursor-pointer transition-transform duration-300 hover:-translate-y-1">
+            <div className="relative w-full overflow-hidden rounded-2xl p-[1px] group cursor-pointer transition-transform duration-300 hover:-translate-y-2">
               {/* Animated glow layer */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#a855f7] to-[#d946ef] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
               {/* Inner card */}
@@ -176,7 +176,7 @@ export function QuestDashboard({
               return (
                 <motion.div key={q.id} {...fadeUp(bossQuests.length + eliteQuests.length + i + 2)}>
                   {/* Outer wrapper with gradient glow */}
-                  <div className="relative w-full overflow-hidden rounded-2xl p-[1px] group cursor-pointer transition-transform duration-300 hover:-translate-y-1">
+                  <div className="relative w-full overflow-hidden rounded-2xl p-[1px] group cursor-pointer transition-transform duration-300 hover:-translate-y-2">
                     {/* Animated glow layer */}
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#a855f7] to-[#d946ef] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
                     {/* Inner card */}
