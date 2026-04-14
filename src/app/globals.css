@@ -1,31 +1,209 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   NIGHT CITY DESIGN SYSTEM — Limitless.io v2.0
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* Void backgrounds */
+  --color-nc-bg-primary: #030008;
+  --color-nc-bg-surface: #0a0a14;
+  --color-nc-bg-elevated: #12121e;
+
+  /* Neon palette */
+  --color-nc-neon-cyan: #00f0ff;
+  --color-nc-neon-magenta: #ff00aa;
+  --color-nc-neon-gold: #ffd700;
+  --color-nc-neon-red: #ff2040;
+  --color-nc-neon-green: #00ff88;
+
+  /* Text */
+  --color-nc-text-primary: #e0e0ff;
+  --color-nc-text-muted: #6a6a8a;
+}
+
 :root {
-  --background: #000000;
-  --foreground: #f2f2f2;
-  --color-purple: #a855f7;
-  --color-magenta: #d946ef;
-  --color-red: #ef4444;
-  --color-gold: #f59e0b;
-  --color-blue: #445ef2;
+  /* Border tokens (rgba — not compatible with @theme) */
+  --nc-border-dim: rgba(0, 240, 255, 0.15);
+  --nc-border-glow: rgba(0, 240, 255, 0.6);
+
+  /* Text glow */
+  --nc-text-glow: 0 0 8px var(--color-nc-neon-cyan);
+
+  /* Avatar palette (overridden by data-palette attribute) */
+  --avatar-primary: var(--color-nc-neon-cyan);
+  --avatar-secondary: var(--color-nc-neon-magenta);
+  --avatar-glow: rgba(0, 240, 255, 0.4);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans, Inter, system-ui, sans-serif);
+  background: var(--color-nc-bg-primary);
+  color: var(--color-nc-text-primary);
+  font-family: "Share Tech Mono", "Fira Code", ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.font-system {
-  font-family: 'Courier New', Courier, monospace;
+/* ── Cyber Neon Border ────────────────────────────────────────────────── */
+
+.cyber-neon-border {
+  border: 1px solid var(--nc-border-dim);
+  box-shadow:
+    inset 0 0 12px rgba(0, 240, 255, 0.05),
+    0 0 8px rgba(0, 240, 255, 0.15),
+    0 0 24px rgba(0, 240, 255, 0.08);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* Global cursor rules */
-button,
-[role="button"] {
-  cursor: pointer;
+.cyber-neon-border:hover,
+.cyber-neon-border:focus-within {
+  border-color: var(--nc-border-glow);
+  box-shadow:
+    inset 0 0 20px rgba(0, 240, 255, 0.1),
+    0 0 16px rgba(0, 240, 255, 0.3),
+    0 0 48px rgba(0, 240, 255, 0.15);
 }
-button:disabled,
-[role="button"][aria-disabled="true"] {
-  cursor: not-allowed;
+
+/* Magenta variant */
+.cyber-neon-border-magenta {
+  border: 1px solid rgba(255, 0, 170, 0.15);
+  box-shadow:
+    inset 0 0 12px rgba(255, 0, 170, 0.05),
+    0 0 8px rgba(255, 0, 170, 0.15),
+    0 0 24px rgba(255, 0, 170, 0.08);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Red variant (errors/penalties) */
+.cyber-neon-border-red {
+  border: 1px solid rgba(255, 32, 64, 0.3);
+  box-shadow:
+    inset 0 0 12px rgba(255, 32, 64, 0.08),
+    0 0 8px rgba(255, 32, 64, 0.2),
+    0 0 24px rgba(255, 32, 64, 0.1);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* ── Glitch Effect ────────────────────────────────────────────────────── */
+
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Cyan ghost — shifts left */
+.glitch::before {
+  color: var(--color-nc-neon-cyan);
+  clip-path: inset(0 0 65% 0);
+  transform: translate(-2px, -1px);
+  animation: glitch-cyan 3s infinite steps(2, jump-none);
+}
+
+/* Magenta ghost — shifts right */
+.glitch::after {
+  color: var(--color-nc-neon-magenta);
+  clip-path: inset(60% 0 0 0);
+  transform: translate(2px, 1px);
+  animation: glitch-magenta 3s infinite steps(2, jump-none);
+}
+
+@keyframes glitch-cyan {
+  0%, 90%, 100% { clip-path: inset(0 0 65% 0); transform: translate(-2px, -1px); }
+  92%           { clip-path: inset(10% 0 40% 0); transform: translate(-4px, 0); }
+  95%           { clip-path: inset(50% 0 20% 0); transform: translate(2px, -2px); }
+}
+
+@keyframes glitch-magenta {
+  0%, 88%, 100% { clip-path: inset(60% 0 0 0); transform: translate(2px, 1px); }
+  91%           { clip-path: inset(30% 0 30% 0); transform: translate(3px, 0); }
+  94%           { clip-path: inset(5% 0 70% 0); transform: translate(-3px, 2px); }
+}
+
+/* ── Reduced Motion ───────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before,
+  .glitch::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .cyber-neon-border,
+  .cyber-neon-border-magenta,
+  .cyber-neon-border-red {
+    transition: none;
+  }
+}
+
+/* ── Avatar Palette Overrides ─────────────────────────────────────────── */
+
+.avatar-frame[data-palette="cy"] {
+  --avatar-primary: var(--color-nc-neon-cyan);
+  --avatar-secondary: var(--color-nc-neon-magenta);
+  --avatar-glow: rgba(0, 240, 255, 0.4);
+}
+
+.avatar-frame[data-palette="mg"] {
+  --avatar-primary: var(--color-nc-neon-magenta);
+  --avatar-secondary: var(--color-nc-neon-cyan);
+  --avatar-glow: rgba(255, 0, 170, 0.4);
+}
+
+.avatar-frame[data-palette="gd"] {
+  --avatar-primary: var(--color-nc-neon-gold);
+  --avatar-secondary: var(--color-nc-neon-cyan);
+  --avatar-glow: rgba(255, 215, 0, 0.4);
+}
+
+.avatar-frame[data-palette="rd"] {
+  --avatar-primary: var(--color-nc-neon-red);
+  --avatar-secondary: var(--color-nc-neon-magenta);
+  --avatar-glow: rgba(255, 32, 64, 0.4);
+}
+
+/* ── Neon Text Glow Utility ───────────────────────────────────────────── */
+
+.text-glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6), 0 0 24px rgba(0, 240, 255, 0.2);
+}
+
+.text-glow-magenta {
+  text-shadow: 0 0 8px rgba(255, 0, 170, 0.6), 0 0 24px rgba(255, 0, 170, 0.2);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.6), 0 0 24px rgba(255, 215, 0, 0.2);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-nc-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--nc-border-dim);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nc-border-glow);
 }
