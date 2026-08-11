@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NIGHT CITY DESIGN SYSTEM — Limitless.io v2.0
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* Void backgrounds */
+  --color-nc-bg-primary: #030008;
+  --color-nc-bg-surface: #0a0a14;
+  --color-nc-bg-elevated: #12121e;
+
+  /* Neon palette */
+  --color-nc-neon-cyan: #00f0ff;
+  --color-nc-neon-magenta: #ff00aa;
+  --color-nc-neon-gold: #ffd700;
+  --color-nc-neon-red: #ff2040;
+  --color-nc-neon-green: #00ff88;
+
+  /* Text */
+  --color-nc-text-primary: #e0e0ff;
+  --color-nc-text-muted: #6a6a8a;
+}
+
+:root {
+  /* Border tokens (rgba — not compatible with @theme) */
+  --nc-border-dim: rgba(0, 240, 255, 0.15);
+  --nc-border-glow: rgba(0, 240, 255, 0.6);
+
+  /* Text glow */
+  --nc-text-glow: 0 0 8px var(--color-nc-neon-cyan);
+
+  /* Avatar palette (overridden by data-palette attribute) */
+  --avatar-primary: var(--color-nc-neon-cyan);
+  --avatar-secondary: var(--color-nc-neon-magenta);
+  --avatar-glow: rgba(0, 240, 255, 0.4);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-nc-bg-primary);
+  color: var(--color-nc-text-primary);
+  font-family: "Share Tech Mono", "Fira Code", ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Cyber Neon Border ────────────────────────────────────────────────── */
+
+.cyber-neon-border {
+  border: 1px solid var(--nc-border-dim);
+  box-shadow:
+    inset 0 0 12px rgba(0, 240, 255, 0.05),
+    0 0 8px rgba(0, 240, 255, 0.15),
+    0 0 24px rgba(0, 240, 255, 0.08);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.cyber-neon-border:hover,
+.cyber-neon-border:focus-within {
+  border-color: var(--nc-border-glow);
+  box-shadow:
+    inset 0 0 20px rgba(0, 240, 255, 0.1),
+    0 0 16px rgba(0, 240, 255, 0.3),
+    0 0 48px rgba(0, 240, 255, 0.15);
+}
+
+/* Magenta variant */
+.cyber-neon-border-magenta {
+  border: 1px solid rgba(255, 0, 170, 0.15);
+  box-shadow:
+    inset 0 0 12px rgba(255, 0, 170, 0.05),
+    0 0 8px rgba(255, 0, 170, 0.15),
+    0 0 24px rgba(255, 0, 170, 0.08);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Red variant (errors/penalties) */
+.cyber-neon-border-red {
+  border: 1px solid rgba(255, 32, 64, 0.3);
+  box-shadow:
+    inset 0 0 12px rgba(255, 32, 64, 0.08),
+    0 0 8px rgba(255, 32, 64, 0.2),
+    0 0 24px rgba(255, 32, 64, 0.1);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* ── Glitch Effect ────────────────────────────────────────────────────── */
+
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Cyan ghost — shifts left */
+.glitch::before {
+  color: var(--color-nc-neon-cyan);
+  clip-path: inset(0 0 65% 0);
+  transform: translate(-2px, -1px);
+  animation: glitch-cyan 3s infinite steps(2, jump-none);
+}
+
+/* Magenta ghost — shifts right */
+.glitch::after {
+  color: var(--color-nc-neon-magenta);
+  clip-path: inset(60% 0 0 0);
+  transform: translate(2px, 1px);
+  animation: glitch-magenta 3s infinite steps(2, jump-none);
+}
+
+@keyframes glitch-cyan {
+  0%, 90%, 100% { clip-path: inset(0 0 65% 0); transform: translate(-2px, -1px); }
+  92%           { clip-path: inset(10% 0 40% 0); transform: translate(-4px, 0); }
+  95%           { clip-path: inset(50% 0 20% 0); transform: translate(2px, -2px); }
+}
+
+@keyframes glitch-magenta {
+  0%, 88%, 100% { clip-path: inset(60% 0 0 0); transform: translate(2px, 1px); }
+  91%           { clip-path: inset(30% 0 30% 0); transform: translate(3px, 0); }
+  94%           { clip-path: inset(5% 0 70% 0); transform: translate(-3px, 2px); }
+}
+
+/* ── Reduced Motion ───────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before,
+  .glitch::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .cyber-neon-border,
+  .cyber-neon-border-magenta,
+  .cyber-neon-border-red {
+    transition: none;
+  }
+}
+
+/* ── Avatar Palette Overrides ─────────────────────────────────────────── */
+
+.avatar-frame[data-palette="cy"] {
+  --avatar-primary: var(--color-nc-neon-cyan);
+  --avatar-secondary: var(--color-nc-neon-magenta);
+  --avatar-glow: rgba(0, 240, 255, 0.4);
+}
+
+.avatar-frame[data-palette="mg"] {
+  --avatar-primary: var(--color-nc-neon-magenta);
+  --avatar-secondary: var(--color-nc-neon-cyan);
+  --avatar-glow: rgba(255, 0, 170, 0.4);
+}
+
+.avatar-frame[data-palette="gd"] {
+  --avatar-primary: var(--color-nc-neon-gold);
+  --avatar-secondary: var(--color-nc-neon-cyan);
+  --avatar-glow: rgba(255, 215, 0, 0.4);
+}
+
+.avatar-frame[data-palette="rd"] {
+  --avatar-primary: var(--color-nc-neon-red);
+  --avatar-secondary: var(--color-nc-neon-magenta);
+  --avatar-glow: rgba(255, 32, 64, 0.4);
+}
+
+/* ── Neon Text Glow Utility ───────────────────────────────────────────── */
+
+.text-glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6), 0 0 24px rgba(0, 240, 255, 0.2);
+}
+
+.text-glow-magenta {
+  text-shadow: 0 0 8px rgba(255, 0, 170, 0.6), 0 0 24px rgba(255, 0, 170, 0.2);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.6), 0 0 24px rgba(255, 215, 0, 0.2);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-nc-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--nc-border-dim);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nc-border-glow);
+}
+
+/* ── L-Shaped Cursor ──────────────────────────────────────────────────── */
+/* SVG data-uri: two-line L-bracket in nc-neon-cyan, 20×20, hotspot 2,2   */
+
+*,
+*::before,
+*::after {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolyline points='2,2 2,16 12,16' fill='none' stroke='%2300f0ff' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") 2 2,
+    auto;
+}
+
+a,
+button,
+[role="button"],
+label[for],
+select {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolyline points='2,2 2,16 12,16' fill='none' stroke='%23ff00aa' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Ccircle cx='12' cy='16' r='2' fill='%23ff00aa'/%3E%3C/svg%3E") 2 16,
+    pointer;
+}
+
+/* ── L-Bracket Corners ────────────────────────────────────────────────── */
+/* Apply .cyber-corners to any panel to get L-bracket corner decorators   */
+
+.cyber-corners {
+  position: relative;
+}
+
+.cyber-corners::before,
+.cyber-corners::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Top-left */
+.cyber-corners::before {
+  top: 0;
+  left: 0;
+  border-top: 1px solid var(--color-nc-neon-cyan);
+  border-left: 1px solid var(--color-nc-neon-cyan);
+  box-shadow: -1px -1px 6px rgba(0, 240, 255, 0.4);
+}
+
+/* Bottom-right */
+.cyber-corners::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid var(--color-nc-neon-cyan);
+  border-right: 1px solid var(--color-nc-neon-cyan);
+  box-shadow: 1px 1px 6px rgba(0, 240, 255, 0.4);
+}
+
+/* ── Scanline overlay ─────────────────────────────────────────────────── */
+/* Add .scanlines to terminal/panel elements for CRT effect               */
+
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.15) 3px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Input field reset ────────────────────────────────────────────────── */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-nc-bg-elevated) inset;
+  -webkit-text-fill-color: var(--color-nc-text-primary);
+  caret-color: var(--color-nc-neon-cyan);
+  transition: background-color 5000s ease-in-out 0s;
+}
